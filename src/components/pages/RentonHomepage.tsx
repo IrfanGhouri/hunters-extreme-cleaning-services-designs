@@ -4,13 +4,8 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  BASE_FAQS,
-  CONTACT,
-  FOUR_STEPS,
-  SERVICE_AREAS_BY_CITY,
-  SERVICES,
-} from "@/data/site-data";
+import { CONTACT, SERVICE_AREAS_BY_CITY } from "@/data/site-data";
+import { CITY_CONTENT } from "@/data/city-content";
 import { BeforeAfterSlider } from "@/components/shared/BeforeAfterSlider";
 import { FaqAccordion } from "@/components/shared/FaqAccordion";
 import { GoogleMapEmbed } from "@/components/shared/GoogleMapEmbed";
@@ -26,6 +21,7 @@ import {
 gsap.registerPlugin(ScrollTrigger);
 
 export function RentonHomepage() {
+  const { services, steps, beforeAfter, faqs } = CITY_CONTENT.renton;
   const pageRef = useRef<HTMLDivElement>(null);
   const topCurtainRef = useRef<HTMLDivElement>(null);
   const bottomCurtainRef = useRef<HTMLDivElement>(null);
@@ -37,7 +33,7 @@ export function RentonHomepage() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [slideIdx, setSlideIdx] = useState(0);
 
-  const maxSlide = SERVICES.length - 2; // 3 positions (0, 1, 2, 3) on desktop
+  const maxSlide = services.length - 2; // 3 positions (0, 1, 2, 3) on desktop
 
   // GSAP scroll motion
   useEffect(() => {
@@ -224,7 +220,7 @@ export function RentonHomepage() {
               {dropdownOpen && (
                 <div className="absolute left-0 top-full pt-2 w-60 z-50">
                   <div className="bg-white border border-[#E3DDD1] rounded-lg shadow-xl py-2">
-                    {SERVICES.map((service, idx) => (
+                    {services.map((service, idx) => (
                       <a
                         key={service.id}
                         href="#services"
@@ -322,7 +318,7 @@ export function RentonHomepage() {
             </button>
             {mobileServicesOpen && (
               <div className="mt-3 flex flex-col gap-2">
-                {SERVICES.map((s) => (
+                {services.map((s) => (
                   <a
                     key={s.id}
                     href="#services"
@@ -478,7 +474,7 @@ export function RentonHomepage() {
 
           {/* Mobile & Tablet Clean Vertical Cards */}
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 lg:hidden">
-            {SERVICES.map((service) => (
+            {services.map((service) => (
               <article
                 key={service.id}
                 className="bg-white rounded-xl border border-[#E3DDD1] overflow-hidden"
@@ -515,7 +511,7 @@ export function RentonHomepage() {
               ref={carouselTrackRef}
               className="flex gap-7 will-change-transform"
             >
-              {SERVICES.map((service, idx) => (
+              {services.map((service, idx) => (
                 <article
                   key={service.id}
                   className="shrink-0 w-[42%] bg-white rounded-2xl border border-[#E3DDD1] overflow-hidden flex flex-col"
@@ -583,7 +579,7 @@ export function RentonHomepage() {
           </div>
 
           <div className="lg:col-span-7 border-l-2 border-[#E3DDD1] pl-6 sm:pl-10 space-y-10">
-            {FOUR_STEPS.map((step) => (
+            {steps.map((step) => (
               <div key={step.number} className="ren-reveal relative">
                 <span className="absolute -left-[35px] sm:-left-[51px] top-0.5 w-5 h-5 rounded-full bg-[#C98732] border-4 border-white" />
                 <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#8A6126]">
@@ -716,6 +712,7 @@ export function RentonHomepage() {
 
           <div className="ren-reveal lg:col-span-8">
             <BeforeAfterSlider
+              pairs={beforeAfter}
               accentBgClass="bg-[#1B314B]"
               accentTextClass="text-white"
               activeTabClass="bg-[#1B314B] text-white"
@@ -740,7 +737,7 @@ export function RentonHomepage() {
 
           <div className="ren-reveal bg-white rounded-2xl border border-[#E3DDD1] px-6 sm:px-10 py-3">
             <FaqAccordion
-              items={BASE_FAQS}
+              items={faqs}
               borderClass="border-[#EDE7DA]"
               questionClass="text-[#1B314B]"
               answerClass="text-[#4A5B6E]"
@@ -792,7 +789,7 @@ export function RentonHomepage() {
               Services
             </p>
             <ul className="mt-3 space-y-2 text-sm">
-              {SERVICES.map((s) => (
+              {services.map((s) => (
                 <li key={s.id}>
                   <a href="#services" className="hover:text-white">
                     {s.title}

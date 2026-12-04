@@ -4,13 +4,8 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  BASE_FAQS,
-  CONTACT,
-  FOUR_STEPS,
-  SERVICE_AREAS_BY_CITY,
-  SERVICES,
-} from "@/data/site-data";
+import { CONTACT, SERVICE_AREAS_BY_CITY } from "@/data/site-data";
+import { CITY_CONTENT } from "@/data/city-content";
 import { BeforeAfterSlider } from "@/components/shared/BeforeAfterSlider";
 import { FaqAccordion } from "@/components/shared/FaqAccordion";
 import { GoogleMapEmbed } from "@/components/shared/GoogleMapEmbed";
@@ -24,6 +19,7 @@ import {
 gsap.registerPlugin(ScrollTrigger);
 
 export function BonneyLakeHomepage() {
+  const { services, steps, beforeAfter, faqs } = CITY_CONTENT.bonneyLake;
   const pageRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
 
@@ -135,8 +131,8 @@ export function BonneyLakeHomepage() {
     };
   }, [mobileOpen]);
 
-  const topThreeServices = SERVICES.slice(0, 3);
-  const bottomTwoServices = SERVICES.slice(3, 5);
+  const topThreeServices = services.slice(0, 3);
+  const bottomTwoServices = services.slice(3, 5);
 
   return (
     <div ref={pageRef} className="min-h-screen bg-[#F9FAF8] text-[#1B2B2D]">
@@ -178,7 +174,7 @@ export function BonneyLakeHomepage() {
               {dropdownOpen && (
                 <div className="absolute left-0 top-full pt-2 w-60 z-50">
                   <div className="bg-white rounded-xl border border-[#DCE4E2] shadow-xl py-2">
-                    {SERVICES.map((service) => (
+                    {services.map((service) => (
                       <a
                         key={service.id}
                         href="#services"
@@ -270,7 +266,7 @@ export function BonneyLakeHomepage() {
             </button>
             {mobileServicesOpen && (
               <div className="mt-3 pt-3 border-t border-[#EDF2F0] flex flex-col gap-2">
-                {SERVICES.map((s) => (
+                {services.map((s) => (
                   <a
                     key={s.id}
                     href="#services"
@@ -529,7 +525,7 @@ export function BonneyLakeHomepage() {
           </div>
 
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:pb-6">
-            {FOUR_STEPS.map((step, idx) => (
+            {steps.map((step, idx) => (
               <div
                 key={step.number}
                 className={`bl-reveal bg-white rounded-2xl p-6 sm:p-7 border border-[#DCE4E2] ${
@@ -661,6 +657,7 @@ export function BonneyLakeHomepage() {
 
           <div className="bl-reveal bg-white p-4 sm:p-6 rounded-3xl border border-[#DCE4E2]">
             <BeforeAfterSlider
+              pairs={beforeAfter}
               accentBgClass="bg-[#1E464A]"
               accentTextClass="text-white"
               activeTabClass="bg-[#1E464A] text-white"
@@ -709,7 +706,7 @@ export function BonneyLakeHomepage() {
 
           <div className="bl-reveal lg:col-span-8 bg-white rounded-3xl border border-[#DCE4E2] px-6 sm:px-9 py-2">
             <FaqAccordion
-              items={BASE_FAQS}
+              items={faqs}
               borderClass="border-[#E6ECEA]"
               questionClass="text-[#1E464A]"
               answerClass="text-[#465D60]"
@@ -764,7 +761,7 @@ export function BonneyLakeHomepage() {
               Services
             </p>
             <ul className="mt-3 space-y-2 text-sm text-[#A5C3C6]">
-              {SERVICES.map((s) => (
+              {services.map((s) => (
                 <li key={s.id}>
                   <a href="#services" className="hover:text-white">
                     {s.title}

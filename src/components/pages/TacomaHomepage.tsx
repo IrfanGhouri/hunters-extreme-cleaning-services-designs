@@ -4,13 +4,8 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  BASE_FAQS,
-  CONTACT,
-  FOUR_STEPS,
-  SERVICE_AREAS_BY_CITY,
-  SERVICES,
-} from "@/data/site-data";
+import { CONTACT, SERVICE_AREAS_BY_CITY } from "@/data/site-data";
+import { CITY_CONTENT } from "@/data/city-content";
 import { BeforeAfterSlider } from "@/components/shared/BeforeAfterSlider";
 import { FaqAccordion } from "@/components/shared/FaqAccordion";
 import { GoogleMapEmbed } from "@/components/shared/GoogleMapEmbed";
@@ -24,6 +19,7 @@ import {
 gsap.registerPlugin(ScrollTrigger);
 
 export function TacomaHomepage() {
+  const { services, steps, beforeAfter, faqs } = CITY_CONTENT.tacoma;
   const pageRef = useRef<HTMLDivElement>(null);
   const drawerRef = useRef<HTMLDivElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
@@ -212,7 +208,7 @@ export function TacomaHomepage() {
               {dropdownOpen && (
                 <div className="absolute left-0 top-full pt-2 w-60 z-50">
                   <div className="bg-[#1A2128] border border-white/15 rounded-lg shadow-2xl py-2">
-                    {SERVICES.map((service) => (
+                    {services.map((service) => (
                       <a
                         key={service.id}
                         href={`#${service.id}`}
@@ -305,7 +301,7 @@ export function TacomaHomepage() {
               </button>
               {mobileServicesOpen && (
                 <div className="mt-3 flex flex-col gap-2 pl-3 border-l-2 border-[#B85635]">
-                  {SERVICES.map((service) => (
+                  {services.map((service) => (
                     <a
                       key={service.id}
                       href={`#${service.id}`}
@@ -481,7 +477,7 @@ export function TacomaHomepage() {
         </div>
 
         <div className="divide-y divide-[#E7E4DC] border-t border-b border-[#E7E4DC]">
-          {SERVICES.map((service, idx) => {
+          {services.map((service, idx) => {
             const isEven = idx % 2 === 1;
             return (
               <div
@@ -560,7 +556,7 @@ export function TacomaHomepage() {
           </div>
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-6">
-            {FOUR_STEPS.map((step) => (
+            {steps.map((step) => (
               <div
                 key={step.number}
                 className="tac-reveal bg-white p-7 sm:p-9 rounded-lg border border-[#E2DFD7] flex flex-col sm:flex-row gap-5 items-start"
@@ -695,6 +691,7 @@ export function TacomaHomepage() {
 
           <div className="tac-reveal">
             <BeforeAfterSlider
+              pairs={beforeAfter}
               accentBgClass="bg-[#B85635]"
               accentTextClass="text-white"
               activeTabClass="bg-[#B85635] text-white"
@@ -720,7 +717,7 @@ export function TacomaHomepage() {
 
           <div className="tac-reveal">
             <FaqAccordion
-              items={BASE_FAQS}
+              items={faqs}
               borderClass="border-[#E5E2DA]"
               questionClass="text-[#1A2128]"
               answerClass="text-[#48525B]"
@@ -775,7 +772,7 @@ export function TacomaHomepage() {
               Services
             </p>
             <ul className="mt-3 space-y-2 text-sm">
-              {SERVICES.map((s) => (
+              {services.map((s) => (
                 <li key={s.id}>
                   <a href={`#${s.id}`} className="hover:text-white">
                     {s.title}

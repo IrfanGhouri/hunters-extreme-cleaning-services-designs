@@ -4,13 +4,8 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  BASE_FAQS,
-  CONTACT,
-  FOUR_STEPS,
-  SERVICE_AREAS_BY_CITY,
-  SERVICES,
-} from "@/data/site-data";
+import { CONTACT, SERVICE_AREAS_BY_CITY } from "@/data/site-data";
+import { CITY_CONTENT } from "@/data/city-content";
 import { BeforeAfterSlider } from "@/components/shared/BeforeAfterSlider";
 import { FaqAccordion } from "@/components/shared/FaqAccordion";
 import { GoogleMapEmbed } from "@/components/shared/GoogleMapEmbed";
@@ -25,6 +20,7 @@ import {
 gsap.registerPlugin(ScrollTrigger);
 
 export function PuyallupHomepage() {
+  const { services, steps, beforeAfter, faqs } = CITY_CONTENT.puyallup;
   const pageRef = useRef<HTMLDivElement>(null);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const mobileLinksRef = useRef<HTMLDivElement>(null);
@@ -168,7 +164,7 @@ export function PuyallupHomepage() {
     );
   }, [activeServiceIdx]);
 
-  const activeService = SERVICES[activeServiceIdx];
+  const activeService = services[activeServiceIdx];
 
   return (
     <div
@@ -214,7 +210,7 @@ export function PuyallupHomepage() {
               {desktopDropdownOpen && (
                 <div className="absolute left-0 top-full pt-2 w-60 z-50">
                   <div className="bg-white rounded-xl shadow-lg border border-[#E2DFD6] py-2">
-                    {SERVICES.map((service, idx) => (
+                    {services.map((service, idx) => (
                       <a
                         key={service.id}
                         href="#services"
@@ -318,7 +314,7 @@ export function PuyallupHomepage() {
             </button>
             {mobileServicesOpen && (
               <div className="mt-3 pl-3 flex flex-col gap-2.5 border-l border-white/25">
-                {SERVICES.map((service) => (
+                {services.map((service) => (
                   <a
                     key={service.id}
                     href="#services"
@@ -471,7 +467,7 @@ export function PuyallupHomepage() {
 
           {/* Mobile & Tablet Simple Layout */}
           <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 lg:hidden">
-            {SERVICES.map((service, index) => (
+            {services.map((service, index) => (
               <article
                 key={service.id}
                 className="bg-white rounded-xl overflow-hidden border border-[#E2DFD6] flex flex-col"
@@ -512,7 +508,7 @@ export function PuyallupHomepage() {
               aria-label="Hunter's Extreme Services"
               className="lg:col-span-5 flex flex-col border-t border-[#DDD9CE]"
             >
-              {SERVICES.map((service, idx) => {
+              {services.map((service, idx) => {
                 const isActive = idx === activeServiceIdx;
                 return (
                   <button
@@ -586,7 +582,7 @@ export function PuyallupHomepage() {
                       Ask About {activeService.title}
                     </a>
                     <span className="text-xs text-[#6B7872]">
-                      0{activeServiceIdx + 1} / 0{SERVICES.length}
+                      0{activeServiceIdx + 1} / 0{services.length}
                     </span>
                   </div>
                 </div>
@@ -612,7 +608,7 @@ export function PuyallupHomepage() {
           </div>
 
           <div className="puy-steps-grid mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {FOUR_STEPS.map((step) => (
+            {steps.map((step) => (
               <div
                 key={step.number}
                 className="puy-step-card bg-[#F8F6F1] rounded-xl p-6 sm:p-7 border border-[#DDD9CE]"
@@ -762,6 +758,7 @@ export function PuyallupHomepage() {
 
           <div className="puy-reveal">
             <BeforeAfterSlider
+              pairs={beforeAfter}
               accentBgClass="bg-[#1D3C34]"
               accentTextClass="text-white"
               activeTabClass="bg-[#1D3C34] text-white"
@@ -801,7 +798,7 @@ export function PuyallupHomepage() {
 
           <div className="puy-reveal lg:col-span-8">
             <FaqAccordion
-              items={BASE_FAQS}
+              items={faqs}
               borderClass="border-[#D8D3C6]"
               questionClass="text-[#1D3C34]"
               answerClass="text-[#46524D]"
@@ -855,7 +852,7 @@ export function PuyallupHomepage() {
               Services
             </p>
             <ul className="mt-3 space-y-2 text-sm text-[#B8CEC6]">
-              {SERVICES.map((service) => (
+              {services.map((service) => (
                 <li key={service.id}>
                   <a href="#services" className="hover:text-white transition-colors">
                     {service.title}

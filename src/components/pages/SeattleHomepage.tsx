@@ -4,13 +4,8 @@ import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import {
-  BASE_FAQS,
-  CONTACT,
-  FOUR_STEPS,
-  SERVICE_AREAS_BY_CITY,
-  SERVICES,
-} from "@/data/site-data";
+import { CONTACT, SERVICE_AREAS_BY_CITY } from "@/data/site-data";
+import { CITY_CONTENT } from "@/data/city-content";
 import { BeforeAfterSlider } from "@/components/shared/BeforeAfterSlider";
 import { FaqAccordion } from "@/components/shared/FaqAccordion";
 import { GoogleMapEmbed } from "@/components/shared/GoogleMapEmbed";
@@ -24,6 +19,7 @@ import {
 gsap.registerPlugin(ScrollTrigger);
 
 export function SeattleHomepage() {
+  const { services, steps, beforeAfter, faqs } = CITY_CONTENT.seattle;
   const pageRef = useRef<HTMLDivElement>(null);
   const sheetBackdropRef = useRef<HTMLDivElement>(null);
   const sheetPanelRef = useRef<HTMLDivElement>(null);
@@ -132,7 +128,7 @@ export function SeattleHomepage() {
     };
   }, [mobileOpen]);
 
-  const [leadService, ...gridServices] = SERVICES;
+  const [leadService, ...gridServices] = services;
 
   return (
     <div ref={pageRef} className="min-h-screen bg-[#F6F5F2] text-[#141816]">
@@ -174,7 +170,7 @@ export function SeattleHomepage() {
               {dropdownOpen && (
                 <div className="absolute left-0 top-full pt-2 w-60 z-50">
                   <div className="bg-white border border-[#DCDAD3] shadow-lg py-2">
-                    {SERVICES.map((service) => (
+                    {services.map((service) => (
                       <a
                         key={service.id}
                         href="#services"
@@ -270,7 +266,7 @@ export function SeattleHomepage() {
             </button>
             {mobileServicesOpen && (
               <div className="grid grid-cols-2 gap-2 pt-2">
-                {SERVICES.map((s) => (
+                {services.map((s) => (
                   <a
                     key={s.id}
                     href="#services"
@@ -531,7 +527,7 @@ export function SeattleHomepage() {
           </div>
 
           <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-[#DCDAD3]">
-            {FOUR_STEPS.map((step, idx) => {
+            {steps.map((step, idx) => {
               const isSelected = idx === activeStepIdx;
               return (
                 <button
@@ -680,6 +676,7 @@ export function SeattleHomepage() {
 
           <div className="sea-reveal">
             <BeforeAfterSlider
+              pairs={beforeAfter}
               accentBgClass="bg-[#2E5339]"
               accentTextClass="text-white"
               activeTabClass="bg-[#141816] text-white"
@@ -707,7 +704,7 @@ export function SeattleHomepage() {
 
           <div className="sea-reveal">
             <FaqAccordion
-              items={BASE_FAQS}
+              items={faqs}
               borderClass="border-[#DCDAD3]"
               questionClass="text-[#141816]"
               answerClass="text-[#49504C]"
@@ -762,7 +759,7 @@ export function SeattleHomepage() {
               Services
             </p>
             <ul className="mt-3 space-y-2 text-sm">
-              {SERVICES.map((s) => (
+              {services.map((s) => (
                 <li key={s.id}>
                   <a href="#services" className="hover:text-white">
                     {s.title}
