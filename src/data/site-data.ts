@@ -5,7 +5,7 @@ export const CONTACT = {
   phoneHref: "tel:+12532398719",
   email: "NickHunter70@gmail.com",
   emailHref: "mailto:NickHunter70@gmail.com",
-  hours: "Mon - Sat, 7:30 AM - 6:30 PM",
+  hours: "8:30 AM to 8:30 PM",
 } as const;
 
 export interface ServiceItem {

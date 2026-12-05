@@ -835,7 +835,7 @@ export function RentonHomepage() {
                   {CONTACT.email}
                 </a>
               </p>
-              <p className="text-white/55">{CONTACT.hours}</p>
+              <p className="text-white/75">Hours: {CONTACT.hours}</p>
             </div>
           </div>
         </div>
