@@ -22,6 +22,7 @@ export function BonneyLakeHomepage() {
   const { services, steps, beforeAfter, faqs } = CITY_CONTENT.bonneyLake;
   const pageRef = useRef<HTMLDivElement>(null);
   const overlayRef = useRef<HTMLDivElement>(null);
+  const hasMountedMenu = useRef(false);
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
@@ -77,9 +78,7 @@ export function BonneyLakeHomepage() {
     return () => ctx.revert();
   }, []);
 
-  const hasMountedMenu = useRef(false);
-
-  // UNIQUE MOBILE MENU #5: Full-overlay scale + fade with left-to-right staggered links
+  // UNIQUE MOBILE MENU #5: Full-overlay Black scale + fade with left-to-right staggered links
   useEffect(() => {
     const overlay = overlayRef.current;
     if (!overlay) return;
@@ -131,26 +130,25 @@ export function BonneyLakeHomepage() {
     };
   }, [mobileOpen]);
 
-  const topThreeServices = services.slice(0, 3);
-  const bottomTwoServices = services.slice(3, 5);
-
   return (
-    <div ref={pageRef} className="min-h-screen bg-[#F9FAF8] text-[#1B2B2D]">
-      {/* 1. HEADER — Soft Floating Rounded Bar */}
+    <div ref={pageRef} className="min-h-screen bg-[#FAFAFA] text-black">
+      {/* 1. HEADER — Floating Rounded Pure Black Pill Bar */}
       <div className="sticky top-0 z-50 px-3 sm:px-6 pt-3">
-        <header className="max-w-7xl mx-auto bg-white/95 backdrop-blur-md rounded-2xl border border-[#DCE4E2] shadow-sm px-5 sm:px-7 h-18 flex items-center justify-between gap-6">
-          <a href="#top" className="leading-none">
-            <span className="font-heading font-bold text-lg sm:text-xl text-[#1E464A] block">
-              {CONTACT.brandName}
-            </span>
-            <span className="text-[11px] uppercase tracking-[0.16em] text-[#5B7275] mt-1 block">
-              Bonney Lake, WA
-            </span>
+        <header className="max-w-7xl mx-auto bg-black/95 backdrop-blur-md rounded-2xl border border-white/15 shadow-lg px-5 sm:px-7 h-20 flex items-center justify-between gap-6">
+          <a href="#top" className="flex items-center shrink-0">
+            <Image
+              src={CONTACT.logoWhite}
+              alt="Hunter's Extreme Cleaning Services"
+              width={200}
+              height={100}
+              priority
+              className="h-18 w-auto object-contain"
+            />
           </a>
 
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#2E4649]"
+            className="hidden lg:flex items-center gap-7 text-sm font-medium text-white/90"
           >
             <div
               className="relative"
@@ -161,25 +159,25 @@ export function BonneyLakeHomepage() {
                 type="button"
                 onClick={() => setDropdownOpen(true)}
                 aria-expanded={dropdownOpen}
-                className="flex items-center gap-1.5 py-2 hover:text-[#1E464A] cursor-pointer"
+                className="flex items-center gap-1.5 py-2 hover:text-[#ffd700] cursor-pointer"
               >
                 <span>Services</span>
                 <ChevronDownIcon
                   className={`w-4 h-4 transition-transform ${
-                    dropdownOpen ? "rotate-180" : ""
+                    dropdownOpen ? "rotate-180 text-[#ffd700]" : ""
                   }`}
                 />
               </button>
 
               {dropdownOpen && (
                 <div className="absolute left-0 top-full pt-2 w-60 z-50">
-                  <div className="bg-white rounded-xl border border-[#DCE4E2] shadow-xl py-2">
+                  <div className="bg-black rounded-xl border border-white/15 shadow-2xl py-2">
                     {services.map((service) => (
                       <a
                         key={service.id}
                         href="#services"
                         onClick={() => setDropdownOpen(false)}
-                        className="block px-4 py-2.5 text-sm text-[#2E4649] hover:bg-[#EDF2F0] hover:text-[#1E464A]"
+                        className="block px-4 py-2.5 text-sm text-white/85 hover:bg-[#ffd700] hover:text-black font-medium transition-colors"
                       >
                         {service.title}
                       </a>
@@ -189,19 +187,19 @@ export function BonneyLakeHomepage() {
               )}
             </div>
 
-            <a href="#areas" className="hover:text-[#1E464A]">
+            <a href="#areas" className="hover:text-[#ffd700]">
               Service Areas
             </a>
-            <a href="#steps" className="hover:text-[#1E464A]">
+            <a href="#steps" className="hover:text-[#ffd700]">
               4 Steps
             </a>
-            <a href="#about" className="hover:text-[#1E464A]">
+            <a href="#about" className="hover:text-[#ffd700]">
               About
             </a>
-            <a href="#before-after" className="hover:text-[#1E464A]">
+            <a href="#before-after" className="hover:text-[#ffd700]">
               Before &amp; After
             </a>
-            <a href="#faq" className="hover:text-[#1E464A]">
+            <a href="#faq" className="hover:text-[#ffd700]">
               FAQs
             </a>
           </nav>
@@ -209,7 +207,7 @@ export function BonneyLakeHomepage() {
           <div className="hidden lg:block">
             <a
               href={CONTACT.phoneHref}
-              className="inline-flex items-center justify-center bg-[#C88332] hover:bg-[#AE6F25] text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition-colors"
+              className="inline-flex items-center justify-center bg-[#ffd700] hover:bg-[#e6c200] text-black font-semibold text-sm px-5 py-2.5 rounded-xl transition-colors"
             >
               {CONTACT.phoneDisplay}
             </a>
@@ -219,59 +217,58 @@ export function BonneyLakeHomepage() {
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Open Bonney Lake menu"
-            className="lg:hidden p-2.5 rounded-xl text-[#1E464A] hover:bg-[#EDF2F0] cursor-pointer"
+            className="lg:hidden p-2.5 rounded-xl text-white hover:bg-white/10 cursor-pointer"
           >
             <MenuIcon className="w-6 h-6" />
           </button>
         </header>
       </div>
 
-      {/* UNIQUE MOBILE MENU #5: Staggered Editorial Scale & Fade Overlay */}
+      {/* UNIQUE MOBILE MENU #5: Staggered Editorial Black Scale & Fade Overlay */}
       <div
         ref={overlayRef}
-        className="fixed inset-0 z-[100] bg-[#F9FAF8] text-[#1B2B2D] p-6 sm:p-8 flex flex-col justify-between lg:hidden overflow-y-auto invisible pointer-events-none"
+        className="fixed inset-0 z-[100] bg-black text-white p-6 sm:p-8 flex flex-col justify-between lg:hidden overflow-y-auto invisible pointer-events-none"
       >
-        <div className="flex items-center justify-between pb-4 border-b border-[#DCE4E2]">
-          <div>
-            <span className="font-heading font-bold text-lg text-[#1E464A] block">
-              {CONTACT.brandName}
-            </span>
-            <span className="text-xs text-[#5B7275]">
-              Bonney Lake &amp; Lake Tapps
-            </span>
-          </div>
+        <div className="flex items-center justify-between pb-4 border-b border-white/15">
+          <Image
+            src={CONTACT.logoWhite}
+            alt="Hunter's Extreme Cleaning Services"
+            width={175}
+            height={70}
+            className="h-10 w-auto object-contain"
+          />
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
             aria-label="Close menu"
-            className="p-2.5 rounded-xl bg-[#EDF2F0] text-[#1E464A] cursor-pointer"
+            className="p-2.5 rounded-xl bg-white/10 text-white hover:text-[#ffd700] cursor-pointer"
           >
             <CloseIcon className="w-6 h-6" />
           </button>
         </div>
 
         <div className="my-7 flex flex-col gap-3.5">
-          <div className="bl-menu-item bg-white rounded-2xl border border-[#DCE4E2] p-4">
+          <div className="bl-menu-item bg-white/5 rounded-2xl border border-white/15 p-4">
             <button
               type="button"
               onClick={() => setMobileServicesOpen((v) => !v)}
-              className="w-full flex items-center justify-between font-heading font-bold text-xl text-[#1E464A] cursor-pointer"
+              className="w-full flex items-center justify-between font-heading font-bold text-xl text-white cursor-pointer"
             >
               <span>Services</span>
               <ChevronDownIcon
-                className={`w-5 h-5 transition-transform ${
+                className={`w-5 h-5 text-[#ffd700] transition-transform ${
                   mobileServicesOpen ? "rotate-180" : ""
                 }`}
               />
             </button>
             {mobileServicesOpen && (
-              <div className="mt-3 pt-3 border-t border-[#EDF2F0] flex flex-col gap-2">
+              <div className="mt-3 pt-3 border-t border-white/15 flex flex-col gap-2">
                 {services.map((s) => (
                   <a
                     key={s.id}
                     href="#services"
                     onClick={() => setMobileOpen(false)}
-                    className="text-base text-[#365053] hover:text-[#C88332] py-1"
+                    className="text-base text-white/85 hover:text-[#ffd700] py-1"
                   >
                     {s.title}
                   </a>
@@ -292,23 +289,23 @@ export function BonneyLakeHomepage() {
               key={item.href}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className="bl-menu-item font-heading font-semibold text-2xl text-[#1E464A] hover:text-[#C88332] px-1"
+              className="bl-menu-item font-heading font-semibold text-2xl text-white/95 hover:text-[#ffd700] px-1"
             >
               {item.label}
             </a>
           ))}
         </div>
 
-        <div className="pt-5 border-t border-[#DCE4E2] space-y-2.5">
+        <div className="pt-5 border-t border-white/15 space-y-2.5">
           <a
             href={CONTACT.phoneHref}
-            className="block w-full text-center bg-[#C88332] text-white font-semibold py-3.5 rounded-xl"
+            className="block w-full text-center bg-[#ffd700] text-black font-semibold py-3.5 rounded-xl"
           >
             Call {CONTACT.phoneDisplay}
           </a>
           <a
             href={CONTACT.emailHref}
-            className="block w-full text-center text-sm text-[#4D6366] py-1.5"
+            className="block w-full text-center text-sm text-white/75 py-1.5"
           >
             {CONTACT.email}
           </a>
@@ -319,55 +316,51 @@ export function BonneyLakeHomepage() {
       <section id="top" className="pt-10 pb-16 sm:pt-14 sm:pb-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
           <div className="lg:col-span-6">
-            <p className="bl-hero-anim text-xs sm:text-sm font-medium uppercase tracking-[0.18em] text-[#4C6D70]">
+            <p className="bl-hero-anim inline-block bg-[#ffd700] text-black text-xs font-bold uppercase tracking-[0.18em] px-3.5 py-1.5 rounded-full">
               Bonney Lake &amp; Lake Tapps Local Crew
             </p>
-            <h1 className="bl-hero-anim mt-4 font-heading font-bold text-3xl sm:text-5xl lg:text-[3.2rem] leading-[1.13] text-[#1E464A]">
+            <h1 className="bl-hero-anim mt-5 font-heading font-bold text-3xl sm:text-5xl lg:text-[3.2rem] leading-[1.13] text-black">
               Fresh, cared-for homes around Bonney Lake.
             </h1>
-            <p className="bl-hero-anim mt-5 text-base sm:text-lg leading-relaxed text-[#465D60] max-w-xl">
-              Whether it is weekly house cleaning, deep carpet cleaning after
-              wet Washington winters, or a careful local move, Hunter&apos;s
-              Extreme shows up ready to help.
+            <p className="bl-hero-anim mt-5 text-base sm:text-lg leading-relaxed text-neutral-700 max-w-xl">
+              Whether it is weekly house cleaning, deep carpet extraction after
+              wet Washington winters, or a move in &amp; move out clean,
+              Hunter&apos;s Extreme shows up ready to help.
             </p>
 
             <div className="bl-hero-anim mt-8 flex flex-col sm:flex-row gap-3.5">
               <a
                 href={CONTACT.phoneHref}
-                className="inline-flex items-center justify-center bg-[#C88332] hover:bg-[#AE6F25] text-white font-semibold px-7 py-4 rounded-xl transition-colors"
+                className="inline-flex items-center justify-center bg-[#ffd700] hover:bg-[#e6c200] text-black font-semibold px-7 py-4 rounded-xl transition-colors"
               >
                 Call {CONTACT.phoneDisplay}
               </a>
               <a
                 href={CONTACT.emailHref}
-                className="inline-flex items-center justify-center border border-[#1E464A] text-[#1E464A] hover:bg-[#1E464A] hover:text-white font-semibold px-7 py-4 rounded-xl transition-colors"
+                className="inline-flex items-center justify-center border-2 border-black text-black hover:bg-black hover:text-[#ffd700] font-semibold px-7 py-4 rounded-xl transition-colors"
               >
                 Email for Pricing
               </a>
             </div>
 
-            <div className="bl-hero-anim mt-8 grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-[#DCE4E2] text-sm">
+            <div className="bl-hero-anim mt-8 grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-black/15 text-sm">
               <div>
-                <p className="font-heading font-semibold text-[#1E464A]">
-                  5 Services
-                </p>
-                <p className="text-xs text-[#5B7275] mt-0.5">
-                  Cleaning &amp; Moving
+                <p className="font-heading font-bold text-black">4 Services</p>
+                <p className="text-xs text-neutral-600 mt-0.5">
+                  Home, Carpet &amp; Office
                 </p>
               </div>
               <div>
-                <p className="font-heading font-semibold text-[#1E464A]">
-                  Local Team
-                </p>
-                <p className="text-xs text-[#5B7275] mt-0.5">
+                <p className="font-heading font-bold text-black">Local Team</p>
+                <p className="text-xs text-neutral-600 mt-0.5">
                   Direct phone &amp; email
                 </p>
               </div>
               <div className="col-span-2 sm:col-span-1">
-                <p className="font-heading font-semibold text-[#1E464A]">
+                <p className="font-heading font-bold text-black">
                   Clear Estimates
                 </p>
-                <p className="text-xs text-[#5B7275] mt-0.5">
+                <p className="text-xs text-neutral-600 mt-0.5">
                   Agreed upfront
                 </p>
               </div>
@@ -375,7 +368,7 @@ export function BonneyLakeHomepage() {
           </div>
 
           <div className="bl-hero-anim lg:col-span-6 relative">
-            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-[#DCE4E2] shadow-md">
+            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border-2 border-black/15 shadow-md">
               <Image
                 src="/images/hero-bonney-lake.jpg"
                 alt="Bright sunlit Bonney Lake family living space with clean carpet and hardwood floors"
@@ -387,7 +380,7 @@ export function BonneyLakeHomepage() {
             </div>
 
             {/* Subtle layered secondary frame on desktop only */}
-            <div className="hidden lg:block absolute -bottom-7 -left-7 w-52 aspect-[4/3] rounded-2xl overflow-hidden border-4 border-[#F9FAF8] shadow-xl">
+            <div className="hidden lg:block absolute -bottom-7 -left-7 w-52 aspect-[4/3] rounded-2xl overflow-hidden border-4 border-[#ffd700] shadow-xl">
               <Image
                 src="/images/service-house-cleaning.jpg"
                 alt="Clean kitchen island and dining space"
@@ -400,13 +393,13 @@ export function BonneyLakeHomepage() {
         </div>
       </section>
 
-      {/* 3. SERVICE AREAS — Highlighted Lake Teal Marquee */}
-      <section id="areas" className="bg-[#1E464A] text-white py-8 sm:py-10">
+      {/* 3. SERVICE AREAS — Pure Black & Yellow Pill Marquee */}
+      <section id="areas" className="bg-black text-white py-8 sm:py-10">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 mb-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <p className="text-xs uppercase tracking-[0.18em] text-[#B6D0D2]">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#ffd700]">
             Where We Drive Every Week
           </p>
-          <p className="text-xs sm:text-sm text-[#DCE9EA]">
+          <p className="text-xs sm:text-sm text-white/75">
             Bonney Lake, Lake Tapps, Tehaleh, Sumner, and surrounding Pierce
             County
           </p>
@@ -417,94 +410,59 @@ export function BonneyLakeHomepage() {
           highlightCity="Bonney Lake"
           duration={29}
           itemClass="font-heading font-semibold text-xl sm:text-2xl text-white/85"
-          highlightClass="bg-[#C88332] text-white px-4 py-1 rounded-full"
+          highlightClass="bg-[#ffd700] text-black px-4 py-1 rounded-full font-bold"
           separator="·"
-          separatorClass="mx-5 text-[#7CA2A6]"
+          separatorClass="mx-5 text-[#ffd700]/60"
         />
       </section>
 
-      {/* 4. SERVICES — 3-Up Top Row + 2-Up Wide Bottom Row */}
+      {/* 4. SERVICES — Balanced 2x2 Large Editorial Cards (4 Services) */}
       <section id="services" className="py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="bl-reveal max-w-2xl">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#4C6D70]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-600">
               Our Services
             </p>
-            <h2 className="mt-3 font-heading font-bold text-2xl sm:text-4xl text-[#1E464A]">
-              Helpful residential &amp; commercial work for every season.
+            <h2 className="mt-3 font-heading font-bold text-2xl sm:text-4xl text-black">
+              Helpful residential &amp; commercial cleaning for every season.
             </h2>
           </div>
 
-          <div className="bl-services-wrap mt-10 space-y-6">
-            {/* Top 3 vertical cards */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {topThreeServices.map((service) => (
-                <article
-                  key={service.id}
-                  className="bl-service-card bg-white rounded-2xl border border-[#DCE4E2] overflow-hidden flex flex-col"
-                >
-                  <div className="relative aspect-[4/3]">
-                    <Image
-                      src={service.image}
-                      alt={service.imageAlt}
-                      fill
-                      sizes="(max-width: 768px) 100vw, 33vw"
-                      className="object-cover"
-                    />
+          <div className="bl-services-wrap mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
+            {services.map((service, idx) => (
+              <article
+                key={service.id}
+                className="bl-service-card bg-white rounded-3xl border border-black/15 overflow-hidden grid grid-cols-1 sm:grid-cols-12"
+              >
+                <div className="sm:col-span-5 relative min-h-[220px]">
+                  <Image
+                    src={service.image}
+                    alt={service.imageAlt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 25vw"
+                    className="object-cover"
+                  />
+                </div>
+                <div className="sm:col-span-7 p-6 sm:p-7 flex flex-col justify-between">
+                  <div>
+                    <span className="inline-block text-xs font-bold bg-[#ffd700] text-black px-2.5 py-0.5 rounded-full">
+                      0{idx + 1}
+                    </span>
+                    <h3 className="mt-2.5 font-heading font-bold text-xl text-black">
+                      {service.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm leading-relaxed text-neutral-700">
+                      {service.details}
+                    </p>
+                    <ul className="mt-4 pt-4 border-t border-black/10 space-y-1.5 text-sm text-neutral-800">
+                      {service.highlights.map((h) => (
+                        <li key={h}>&mdash; {h}</li>
+                      ))}
+                    </ul>
                   </div>
-                  <div className="p-6 flex-1 flex flex-col justify-between">
-                    <div>
-                      <h3 className="font-heading font-bold text-xl text-[#1E464A]">
-                        {service.title}
-                      </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#465D60]">
-                        {service.shortDesc}
-                      </p>
-                      <ul className="mt-4 pt-4 border-t border-[#EDF2F0] space-y-1.5 text-sm text-[#284043]">
-                        {service.highlights.map((h) => (
-                          <li key={h}>&mdash; {h}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
-
-            {/* Bottom 2 wide side-by-side cards */}
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-              {bottomTwoServices.map((service) => (
-                <article
-                  key={service.id}
-                  className="bl-service-card bg-white rounded-2xl border border-[#DCE4E2] overflow-hidden grid grid-cols-1 sm:grid-cols-12"
-                >
-                  <div className="sm:col-span-5 relative min-h-[210px]">
-                    <Image
-                      src={service.image}
-                      alt={service.imageAlt}
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 25vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="sm:col-span-7 p-6 flex flex-col justify-between">
-                    <div>
-                      <h3 className="font-heading font-bold text-xl text-[#1E464A]">
-                        {service.title}
-                      </h3>
-                      <p className="mt-2.5 text-sm leading-relaxed text-[#465D60]">
-                        {service.details}
-                      </p>
-                      <ul className="mt-4 space-y-1.5 text-sm text-[#284043]">
-                        {service.highlights.map((h) => (
-                          <li key={h}>&mdash; {h}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </article>
-              ))}
-            </div>
+                </div>
+              </article>
+            ))}
           </div>
         </div>
       </section>
@@ -512,14 +470,14 @@ export function BonneyLakeHomepage() {
       {/* 5. 4 SIMPLE STEPS — Staggered Airy Cards */}
       <section
         id="steps"
-        className="py-16 sm:py-24 bg-[#EDF2F0] border-y border-[#DCE4E2]"
+        className="py-16 sm:py-24 bg-[#F3F3F0] border-y border-black/10"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="bl-reveal text-center max-w-2xl mx-auto">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#4C6D70]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-600">
               How It Works
             </p>
-            <h2 className="mt-3 font-heading font-bold text-2xl sm:text-4xl text-[#1E464A]">
+            <h2 className="mt-3 font-heading font-bold text-2xl sm:text-4xl text-black">
               Four easy steps from calling us to a finished home.
             </h2>
           </div>
@@ -528,17 +486,17 @@ export function BonneyLakeHomepage() {
             {steps.map((step, idx) => (
               <div
                 key={step.number}
-                className={`bl-reveal bg-white rounded-2xl p-6 sm:p-7 border border-[#DCE4E2] ${
+                className={`bl-reveal bg-white rounded-2xl p-6 sm:p-7 border border-black/15 ${
                   idx % 2 === 1 ? "lg:translate-y-5" : ""
                 }`}
               >
-                <span className="inline-block font-heading font-bold text-sm px-3 py-1 rounded-full bg-[#EDF2F0] text-[#1E464A]">
+                <span className="inline-block font-heading font-bold text-xs px-3 py-1 rounded-full bg-black text-[#ffd700]">
                   Step {step.number}
                 </span>
-                <h3 className="mt-4 font-heading font-bold text-lg text-[#1E464A]">
+                <h3 className="mt-4 font-heading font-bold text-lg text-black">
                   {step.title}
                 </h3>
-                <p className="mt-2.5 text-sm leading-relaxed text-[#465D60]">
+                <p className="mt-2.5 text-sm leading-relaxed text-neutral-700">
                   {step.description}
                 </p>
               </div>
@@ -551,7 +509,7 @@ export function BonneyLakeHomepage() {
       <section id="about" className="py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="bl-reveal lg:col-span-5">
-            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-[#DCE4E2]">
+            <div className="relative aspect-[4/3] rounded-3xl overflow-hidden border border-black/15">
               <Image
                 src="/images/about-team.jpg"
                 alt="Friendly Hunter's Extreme team member cleaning a kitchen counter"
@@ -563,19 +521,19 @@ export function BonneyLakeHomepage() {
           </div>
 
           <div className="bl-reveal lg:col-span-7">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#4C6D70]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-600">
               About Us
             </p>
-            <h2 className="mt-3 font-heading font-bold text-2xl sm:text-4xl text-[#1E464A] leading-tight">
+            <h2 className="mt-3 font-heading font-bold text-2xl sm:text-4xl text-black leading-tight">
               Neighborly help you feel comfortable inviting inside.
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-[#465D60]">
+            <p className="mt-5 text-base leading-relaxed text-neutral-700">
               Around Bonney Lake, Tehaleh, and Lake Tapps, families juggle
               work, kids, pets, and weekend time outdoors. Hunter&apos;s
-              Extreme steps in with steady, thorough cleaning and careful
-              moving help so your weekends don&apos;t disappear into chores.
+              Extreme steps in with steady, thorough cleaning so your weekends
+              don&apos;t disappear into chores.
             </p>
-            <p className="mt-4 text-base leading-relaxed text-[#465D60]">
+            <p className="mt-4 text-base leading-relaxed text-neutral-700">
               We don&apos;t rush through rooms or hide behind fine print. You
               always know who is coming, what is included, and how to reach us.
             </p>
@@ -586,12 +544,12 @@ export function BonneyLakeHomepage() {
       {/* 7. WHY CHOOSE US + REAL GOOGLE MAP */}
       <section
         id="why-us"
-        className="py-16 sm:py-24 bg-white border-y border-[#DCE4E2]"
+        className="py-16 sm:py-24 bg-white border-y border-black/10"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          <div className="bl-reveal lg:col-span-5 bg-[#1E464A] text-white rounded-3xl p-7 sm:p-10 flex flex-col justify-between">
+          <div className="bl-reveal lg:col-span-5 bg-black text-white rounded-3xl p-7 sm:p-10 flex flex-col justify-between border-b-4 border-[#ffd700]">
             <div>
-              <p className="text-xs uppercase tracking-[0.18em] text-[#B6D0D2]">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#ffd700]">
                 Why Local Families Call Back
               </p>
               <h2 className="mt-3 font-heading font-bold text-2xl sm:text-3xl leading-tight">
@@ -606,11 +564,11 @@ export function BonneyLakeHomepage() {
                   },
                   {
                     t: "Dependable scheduling",
-                    d: "Clear arrival windows that respect nap times, work calls, and moving trucks.",
+                    d: "Clear arrival windows that respect nap times, work calls, and busy family routines.",
                   },
                   {
-                    t: "Complete move-out option",
-                    d: "Move your belongings and deep clean the empty home with one local crew.",
+                    t: "Complete move in & move out care",
+                    d: "Empty-home deep cleaning and carpet extraction coordinated by one local crew.",
                   },
                   {
                     t: "Final walkthrough every time",
@@ -621,10 +579,10 @@ export function BonneyLakeHomepage() {
                     key={item.t}
                     className="pb-4 border-b border-white/15 last:border-b-0 last:pb-0"
                   >
-                    <p className="font-heading font-semibold text-base text-white">
+                    <p className="font-heading font-semibold text-base text-[#ffd700]">
                       {item.t}
                     </p>
-                    <p className="mt-1 text-sm text-[#D2E3E5] leading-relaxed">
+                    <p className="mt-1 text-sm text-white/80 leading-relaxed">
                       {item.d}
                     </p>
                   </li>
@@ -637,7 +595,7 @@ export function BonneyLakeHomepage() {
             <GoogleMapEmbed
               query="Bonney Lake, WA"
               title="Hunter's Extreme service area map centered on Bonney Lake, WA"
-              className="w-full flex-1 min-h-[340px] sm:min-h-[440px] rounded-3xl border border-[#DCE4E2]"
+              className="w-full flex-1 min-h-[340px] sm:min-h-[440px] rounded-3xl border border-black/15"
             />
           </div>
         </div>
@@ -647,21 +605,21 @@ export function BonneyLakeHomepage() {
       <section id="before-after" className="py-16 sm:py-24">
         <div className="max-w-5xl mx-auto px-5 sm:px-8">
           <div className="bl-reveal max-w-2xl mb-8">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#4C6D70]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-600">
               Before &amp; After
             </p>
-            <h2 className="mt-3 font-heading font-bold text-2xl sm:text-4xl text-[#1E464A]">
+            <h2 className="mt-3 font-heading font-bold text-2xl sm:text-4xl text-black">
               Clean counters and refreshed carpets, side by side.
             </h2>
           </div>
 
-          <div className="bl-reveal bg-white p-4 sm:p-6 rounded-3xl border border-[#DCE4E2]">
+          <div className="bl-reveal bg-white p-4 sm:p-6 rounded-3xl border border-black/15">
             <BeforeAfterSlider
               pairs={beforeAfter}
-              accentBgClass="bg-[#1E464A]"
-              accentTextClass="text-white"
-              activeTabClass="bg-[#1E464A] text-white"
-              inactiveTabClass="bg-[#EDF2F0] text-[#1E464A] hover:bg-[#DFE8E5]"
+              accentBgClass="bg-black"
+              accentTextClass="text-[#ffd700]"
+              activeTabClass="bg-black text-[#ffd700]"
+              inactiveTabClass="bg-[#F2F2EE] text-black hover:bg-[#E6E6E0]"
               roundedClass="rounded-2xl"
             />
           </div>
@@ -671,24 +629,24 @@ export function BonneyLakeHomepage() {
       {/* 9. FAQS */}
       <section
         id="faq"
-        className="py-16 sm:py-24 bg-[#EDF2F0] border-t border-[#DCE4E2]"
+        className="py-16 sm:py-24 bg-[#F3F3F0] border-t border-black/10"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
           <div className="bl-reveal lg:col-span-4">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#4C6D70]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-600">
               FAQs
             </p>
-            <h2 className="mt-3 font-heading font-bold text-2xl sm:text-3xl text-[#1E464A]">
+            <h2 className="mt-3 font-heading font-bold text-2xl sm:text-3xl text-black">
               Helpful answers before your first visit.
             </h2>
-            <div className="mt-6 bg-white rounded-2xl border border-[#DCE4E2] p-5 space-y-2 text-sm">
-              <p className="font-heading font-semibold text-[#1E464A]">
+            <div className="mt-6 bg-black text-white rounded-2xl p-5 space-y-2 text-sm">
+              <p className="font-heading font-semibold text-white">
                 Prefer to talk directly?
               </p>
               <p>
                 <a
                   href={CONTACT.phoneHref}
-                  className="text-[#C88332] font-semibold hover:underline"
+                  className="text-[#ffd700] font-semibold hover:underline"
                 >
                   {CONTACT.phoneDisplay}
                 </a>
@@ -696,7 +654,7 @@ export function BonneyLakeHomepage() {
               <p>
                 <a
                   href={CONTACT.emailHref}
-                  className="text-[#465D60] hover:underline break-all"
+                  className="text-white/80 hover:text-white break-all"
                 >
                   {CONTACT.email}
                 </a>
@@ -704,39 +662,38 @@ export function BonneyLakeHomepage() {
             </div>
           </div>
 
-          <div className="bl-reveal lg:col-span-8 bg-white rounded-3xl border border-[#DCE4E2] px-6 sm:px-9 py-2">
+          <div className="bl-reveal lg:col-span-8 bg-white rounded-3xl border border-black/15 px-6 sm:px-9 py-2">
             <FaqAccordion
               items={faqs}
-              borderClass="border-[#E6ECEA]"
-              questionClass="text-[#1E464A]"
-              answerClass="text-[#465D60]"
+              borderClass="border-black/10"
+              questionClass="text-black"
+              answerClass="text-neutral-700"
             />
           </div>
         </div>
       </section>
 
-      {/* 10. CALL TO ACTION */}
-      <section className="py-16 sm:py-20 px-5 sm:px-8 bg-[#F9FAF8]">
-        <div className="max-w-6xl mx-auto bg-[#1E464A] text-white rounded-3xl p-8 sm:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+      {/* 10. CALL TO ACTION — Bold Rounded Yellow Banner with Black Buttons */}
+      <section className="py-16 sm:py-20 px-5 sm:px-8 bg-[#FAFAFA]">
+        <div className="max-w-6xl mx-auto bg-[#ffd700] text-black rounded-3xl p-8 sm:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
           <div className="max-w-xl">
-            <h2 className="font-heading font-bold text-2xl sm:text-4xl leading-tight">
+            <h2 className="font-heading font-bold text-2xl sm:text-4xl leading-tight text-black">
               Get a clear estimate for your Bonney Lake home or office.
             </h2>
-            <p className="mt-3 text-base text-[#D2E3E5]">
-              Call or email us with your address area and what needs cleaning or
-              moving.
+            <p className="mt-3 text-base text-black/80">
+              Call or email us with your neighborhood and what needs cleaning.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3.5 shrink-0">
             <a
               href={CONTACT.phoneHref}
-              className="inline-flex items-center justify-center bg-[#C88332] hover:bg-[#AE6F25] text-white font-semibold px-7 py-4 rounded-xl transition-colors"
+              className="inline-flex items-center justify-center bg-black hover:bg-neutral-900 text-[#ffd700] font-semibold px-7 py-4 rounded-xl transition-colors"
             >
               Call {CONTACT.phoneDisplay}
             </a>
             <a
               href={CONTACT.emailHref}
-              className="inline-flex items-center justify-center border border-white/40 hover:bg-white hover:text-[#1E464A] text-white font-semibold px-7 py-4 rounded-xl transition-colors"
+              className="inline-flex items-center justify-center border-2 border-black hover:bg-black hover:text-white text-black font-semibold px-7 py-4 rounded-xl transition-colors"
             >
               {CONTACT.email}
             </a>
@@ -744,26 +701,31 @@ export function BonneyLakeHomepage() {
         </div>
       </section>
 
-      {/* 11. FOOTER */}
-      <footer className="bg-[#143134] text-[#CBE0E2] pt-14 pb-24">
+      {/* 11. FOOTER — Pure Black background for white transparent logo */}
+      <footer className="bg-black text-white/75 pt-14 pb-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
-            <p className="font-heading font-bold text-lg text-white">
-              {CONTACT.brandName}
-            </p>
-            <p className="mt-3 text-sm text-[#A5C3C6] leading-relaxed">
-              House cleaning, carpet cleaning, moving, move-out clean, and
-              commercial cleaning serving Bonney Lake and East Pierce County.
+            <Image
+              src={CONTACT.logoWhite}
+              alt="Hunter's Extreme Cleaning Services"
+              width={200}
+              height={150}
+              className="h-20 w-auto object-contain"
+            />
+            <p className="mt-4 text-sm text-white/65 leading-relaxed">
+              House cleaning, carpet cleaning, move in &amp; move out cleaning,
+              and commercial cleaning serving Bonney Lake and East Pierce
+              County.
             </p>
           </div>
           <div>
-            <p className="font-heading font-semibold text-sm uppercase tracking-wider text-white">
+            <p className="font-heading font-semibold text-sm uppercase tracking-wider text-[#ffd700]">
               Services
             </p>
-            <ul className="mt-3 space-y-2 text-sm text-[#A5C3C6]">
+            <ul className="mt-3 space-y-2 text-sm">
               {services.map((s) => (
                 <li key={s.id}>
-                  <a href="#services" className="hover:text-white">
+                  <a href="#services" className="hover:text-[#ffd700]">
                     {s.title}
                   </a>
                 </li>
@@ -771,35 +733,40 @@ export function BonneyLakeHomepage() {
             </ul>
           </div>
           <div>
-            <p className="font-heading font-semibold text-sm uppercase tracking-wider text-white">
+            <p className="font-heading font-semibold text-sm uppercase tracking-wider text-[#ffd700]">
               Local Area
             </p>
-            <p className="mt-3 text-sm text-[#A5C3C6] leading-relaxed">
+            <p className="mt-3 text-sm text-white/65 leading-relaxed">
               Bonney Lake, Lake Tapps, Tehaleh, Sumner, Buckley, Orting, and
               Prairie Ridge.
             </p>
           </div>
           <div>
-            <p className="font-heading font-semibold text-sm uppercase tracking-wider text-white">
+            <p className="font-heading font-semibold text-sm uppercase tracking-wider text-[#ffd700]">
               Contact
             </p>
-            <div className="mt-3 space-y-2 text-sm text-[#A5C3C6]">
+            <div className="mt-3 space-y-2 text-sm">
               <p>
-                <a href={CONTACT.phoneHref} className="hover:text-white">
+                <a href={CONTACT.phoneHref} className="hover:text-[#ffd700]">
                   {CONTACT.phoneDisplay}
                 </a>
               </p>
               <p>
-                <a href={CONTACT.emailHref} className="hover:text-white break-all">
+                <a
+                  href={CONTACT.emailHref}
+                  className="hover:text-[#ffd700] break-all"
+                >
                   {CONTACT.email}
                 </a>
               </p>
-              <p>{CONTACT.hours}</p>
+              <p className="text-white/55">{CONTACT.hours}</p>
             </div>
           </div>
         </div>
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 mt-12 pt-6 border-t border-white/10 text-xs text-[#86A9AC] flex flex-col sm:flex-row justify-between gap-2">
-          <span>&copy; {new Date().getFullYear()} {CONTACT.brandName}</span>
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 mt-12 pt-6 border-t border-white/15 text-xs text-white/50 flex flex-col sm:flex-row justify-between gap-2">
+          <span>
+            &copy; {new Date().getFullYear()} {CONTACT.brandName}
+          </span>
           <span>Bonney Lake, Washington</span>
         </div>
       </footer>

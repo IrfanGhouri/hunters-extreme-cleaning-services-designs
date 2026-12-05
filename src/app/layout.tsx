@@ -20,9 +20,9 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Hunter's Extreme | Local Cleaning & Moving Services in Washington",
+  title: "Hunter's Extreme | Local Cleaning Services in Washington",
   description:
-    "Reliable house cleaning, carpet cleaning, moving, move-out clean, and commercial cleaning across Puyallup, Tacoma, Renton, Seattle, and Bonney Lake.",
+    "Reliable house cleaning, carpet cleaning, move in & move out cleaning, and commercial cleaning across Puyallup, Tacoma, Renton, Seattle, and Bonney Lake.",
 };
 
 export default function RootLayout({
@@ -35,7 +35,7 @@ export default function RootLayout({
       lang="en"
       className={`${poppins.variable} ${montserrat.variable} antialiased`}
     >
-      <body className="font-sans bg-white text-neutral-900 overflow-x-hidden selection:bg-neutral-900 selection:text-white">
+      <body className="font-sans bg-white text-black overflow-x-hidden selection:bg-[#ffd700] selection:text-black">
         <Suspense fallback={null}>
           <SmoothScrollProvider>{children}</SmoothScrollProvider>
           <LocationSwitcher />

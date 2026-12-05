@@ -1,5 +1,6 @@
 export const CONTACT = {
   brandName: "Hunter's Extreme",
+  logoWhite: "/images/hunters-extreme-logo-white.png",
   phoneDisplay: "(253) 239-8719",
   phoneHref: "tel:+12532398719",
   email: "NickHunter70@gmail.com",
@@ -49,31 +50,16 @@ export const SERVICES: ServiceItem[] = [
     imageAlt: "Freshly deep-cleaned beige living room carpet with clean lines",
   },
   {
-    id: "moving",
-    title: "Moving",
+    id: "move-in-move-out",
+    title: "Move In & Move Out",
     shortDesc:
-      "Careful local loading, transport, and unloading for houses and apartments — handled cleanly from doorway to doorway.",
+      "Complete empty-home cleaning before unpacking or before handing over keys — inside cabinets, ovens, baseboards, and floors.",
     details:
-      "We pad furniture, protect floors and doorframes, load boxes in order, and place everything in the right room at your new address without rushing.",
+      "Whether you want a fresh start before bringing furniture into a new place or need a thorough empty-home clean for final inspection, we clean the spots everyday upkeep skips.",
     highlights: [
-      "Local residential and apartment moves",
-      "Blanket-wrapped furniture and floor care",
-      "Optional pairing with our move-out clean",
-    ],
-    image: "/images/service-moving.jpg",
-    imageAlt: "Neatly taped moving boxes and folded blankets in a bright foyer",
-  },
-  {
-    id: "move-out-clean",
-    title: "Move Out Clean",
-    shortDesc:
-      "Complete empty-home cleaning from inside cabinets and appliances down to baseboards, ready for inspection or handover.",
-    details:
-      "Whether you are turning in rental keys or preparing a house for closing, we clean the places normal upkeep skips: inside drawers, ovens, fridges, closets, and window tracks.",
-    highlights: [
-      "Inside cabinets, drawers, and closets",
+      "Inside cabinets, drawers, pantries, and closets",
       "Oven, fridge, and range hood detail",
-      "Baseboards, doors, blinds, and floors",
+      "Baseboards, doors, window tracks, and floors",
     ],
     image: "/images/service-move-out.jpg",
     imageAlt: "Empty sunlit apartment room with gleaming clean hardwood floors",
@@ -124,7 +110,7 @@ export const FOUR_STEPS: StepItem[] = [
     number: "04",
     title: "Final Check Together",
     description:
-      "Before we load up, we walk through the finished space with you to make sure everything looks right.",
+      "Before we pack up, we walk through the finished space with you to make sure everything looks right.",
   },
 ];
 
@@ -146,7 +132,8 @@ export const BEFORE_AFTER_PAIRS: BeforeAfterPair[] = [
       "Cooktop grease, counter rings, and daily buildup cleared down to clean stone and stainless steel.",
     beforeImage: "/images/before-kitchen.jpg",
     afterImage: "/images/service-house-cleaning.jpg",
-    beforeAlt: "Kitchen countertop and cooktop with everyday spills and clutter before cleaning",
+    beforeAlt:
+      "Kitchen countertop and cooktop with everyday spills and clutter before cleaning",
     afterAlt: "Spotless cleaned residential kitchen countertop and sink",
   },
   {
@@ -156,7 +143,8 @@ export const BEFORE_AFTER_PAIRS: BeforeAfterPair[] = [
       "High-traffic hallway soil and coffee spots lifted with hot-water extraction and thorough grooming.",
     beforeImage: "/images/before-carpet.jpg",
     afterImage: "/images/service-carpet-cleaning.jpg",
-    beforeAlt: "Worn beige hallway carpet with traffic paths and stain before cleaning",
+    beforeAlt:
+      "Worn beige hallway carpet with traffic paths and stain before cleaning",
     afterAlt: "Bright freshly extracted beige carpet with clean groom lines",
   },
 ];
@@ -173,14 +161,14 @@ export const BASE_FAQS: FaqItem[] = [
       "No. We bring our own vacuums, microfiber cloths, mops, and cleaning solutions. If you prefer a specific product for natural stone or hardwood floors, just leave it out and let us know.",
   },
   {
-    question: "Can I book moving and move-out cleaning together?",
+    question: "Can I pair carpet cleaning with a move in & move out clean?",
     answer:
-      "Yes. Many local families have us move their furniture first and follow right behind with a full move-out clean and carpet cleaning so everything is handled by one team.",
+      "Yes. Many local families book a full empty-home clean and have us finish with deep carpet extraction last so nobody walks over freshly cleaned rooms.",
   },
   {
     question: "How far ahead should I schedule?",
     answer:
-      "For regular house or carpet cleaning, a few days notice is usually enough. For end-of-month move-out cleans or moving days, calling one to two weeks ahead gives you the best choice of times.",
+      "For regular house or carpet cleaning, a few days notice is usually enough. For end-of-month move in & move out cleans, calling one to two weeks ahead gives you the best choice of times.",
   },
   {
     question: "Do I have to be home while you clean?",

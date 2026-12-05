@@ -27,13 +27,14 @@ export function RentonHomepage() {
   const bottomCurtainRef = useRef<HTMLDivElement>(null);
   const menuContentRef = useRef<HTMLDivElement>(null);
   const carouselTrackRef = useRef<HTMLDivElement>(null);
+  const hasMountedMenu = useRef(false);
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileServicesOpen, setMobileServicesOpen] = useState(false);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [slideIdx, setSlideIdx] = useState(0);
 
-  const maxSlide = services.length - 2; // 3 positions (0, 1, 2, 3) on desktop
+  const maxSlide = services.length - 2; // 3 positions (0, 1, 2) for 4 cards on desktop
 
   // GSAP scroll motion
   useEffect(() => {
@@ -90,15 +91,13 @@ export function RentonHomepage() {
   useEffect(() => {
     const track = carouselTrackRef.current;
     if (!track) return;
-    const cardWidthPercent = 44; // each card is ~42% width + gap
+    const cardWidthPercent = 44;
     gsap.to(track, {
       xPercent: -(slideIdx * cardWidthPercent),
       duration: 0.6,
       ease: "power3.out",
     });
   }, [slideIdx]);
-
-  const hasMountedMenu = useRef(false);
 
   // UNIQUE MOBILE MENU #3: Dual-panel split curtain (top & bottom panels meet in center)
   useEffect(() => {
@@ -163,40 +162,41 @@ export function RentonHomepage() {
   }, [mobileOpen]);
 
   return (
-    <div ref={pageRef} className="min-h-screen bg-[#FBF9F5] text-[#1B314B]">
-      {/* 1. HEADER — Two-tier architectural header */}
-      <div className="hidden lg:block bg-[#1B314B] text-[#E6ECF2] text-xs">
+    <div ref={pageRef} className="min-h-screen bg-[#FAF9F6] text-black">
+      {/* 1. HEADER — Yellow top strip + Pure Black logo & nav bar */}
+      <div className="hidden lg:block bg-[#ffd700] text-black text-xs font-medium">
         <div className="max-w-7xl mx-auto px-8 h-9 flex items-center justify-between">
-          <span>Serving Renton, Renton Highlands, Kennydale &amp; Fairwood</span>
+          <span>
+            Serving Renton, Renton Highlands, Kennydale &amp; Fairwood
+          </span>
           <div className="flex items-center gap-6">
             <span>{CONTACT.hours}</span>
-            <a href={CONTACT.emailHref} className="hover:text-white">
+            <a href={CONTACT.emailHref} className="hover:underline">
               {CONTACT.email}
             </a>
-            <a
-              href={CONTACT.phoneHref}
-              className="font-semibold text-[#F0BE73] hover:text-white"
-            >
+            <a href={CONTACT.phoneHref} className="font-bold hover:underline">
               {CONTACT.phoneDisplay}
             </a>
           </div>
         </div>
       </div>
 
-      <header className="sticky top-0 z-50 bg-[#FBF9F5]/95 backdrop-blur-md border-b border-[#E3DDD1]">
+      <header className="sticky top-0 z-50 bg-black/95 backdrop-blur-md border-b border-white/15">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between gap-6">
-          <a href="#top" className="leading-none">
-            <span className="font-heading font-bold text-lg sm:text-xl text-[#1B314B] block">
-              {CONTACT.brandName}
-            </span>
-            <span className="text-[11px] uppercase tracking-[0.16em] text-[#5B6D82] mt-1 block">
-              Renton, WA
-            </span>
+          <a href="#top" className="flex items-center shrink-0">
+            <Image
+              src={CONTACT.logoWhite}
+              alt="Hunter's Extreme Cleaning Services"
+              width={200}
+              height={100}
+              priority
+              className="h-18 w-auto object-contain"
+            />
           </a>
 
           <nav
             aria-label="Primary navigation"
-            className="hidden lg:flex items-center gap-8 text-sm font-medium text-[#2A3F57]"
+            className="hidden lg:flex items-center gap-8 text-sm font-medium text-white/90"
           >
             <div
               className="relative"
@@ -207,19 +207,19 @@ export function RentonHomepage() {
                 type="button"
                 onClick={() => setDropdownOpen(true)}
                 aria-expanded={dropdownOpen}
-                className="flex items-center gap-1.5 py-2 hover:text-[#1B314B] cursor-pointer"
+                className="flex items-center gap-1.5 py-2 hover:text-[#ffd700] cursor-pointer"
               >
                 <span>Services</span>
                 <ChevronDownIcon
                   className={`w-4 h-4 transition-transform ${
-                    dropdownOpen ? "rotate-180" : ""
+                    dropdownOpen ? "rotate-180 text-[#ffd700]" : ""
                   }`}
                 />
               </button>
 
               {dropdownOpen && (
                 <div className="absolute left-0 top-full pt-2 w-60 z-50">
-                  <div className="bg-white border border-[#E3DDD1] rounded-lg shadow-xl py-2">
+                  <div className="bg-black border border-white/15 rounded-lg shadow-2xl py-2">
                     {services.map((service, idx) => (
                       <a
                         key={service.id}
@@ -228,7 +228,7 @@ export function RentonHomepage() {
                           setSlideIdx(Math.min(idx, maxSlide));
                           setDropdownOpen(false);
                         }}
-                        className="block px-4 py-2.5 text-sm text-[#24374C] hover:bg-[#F5F0E6] hover:text-[#1B314B]"
+                        className="block px-4 py-2.5 text-sm text-white/85 hover:bg-[#ffd700] hover:text-black font-medium transition-colors"
                       >
                         {service.title}
                       </a>
@@ -238,19 +238,19 @@ export function RentonHomepage() {
               )}
             </div>
 
-            <a href="#areas" className="hover:text-[#1B314B]">
+            <a href="#areas" className="hover:text-[#ffd700]">
               Service Areas
             </a>
-            <a href="#steps" className="hover:text-[#1B314B]">
+            <a href="#steps" className="hover:text-[#ffd700]">
               How It Works
             </a>
-            <a href="#about" className="hover:text-[#1B314B]">
+            <a href="#about" className="hover:text-[#ffd700]">
               About Us
             </a>
-            <a href="#before-after" className="hover:text-[#1B314B]">
+            <a href="#before-after" className="hover:text-[#ffd700]">
               Before &amp; After
             </a>
-            <a href="#faq" className="hover:text-[#1B314B]">
+            <a href="#faq" className="hover:text-[#ffd700]">
               FAQ
             </a>
           </nav>
@@ -258,7 +258,7 @@ export function RentonHomepage() {
           <div className="hidden lg:block">
             <a
               href={CONTACT.phoneHref}
-              className="inline-flex items-center justify-center bg-[#C98732] hover:bg-[#B07224] text-white font-semibold text-sm px-6 py-3 rounded-md transition-colors"
+              className="inline-flex items-center justify-center bg-[#ffd700] hover:bg-[#e6c200] text-black font-semibold text-sm px-6 py-3 rounded-md transition-colors"
             >
               Call {CONTACT.phoneDisplay}
             </a>
@@ -268,35 +268,39 @@ export function RentonHomepage() {
             type="button"
             onClick={() => setMobileOpen(true)}
             aria-label="Open Renton menu"
-            className="lg:hidden p-2.5 text-[#1B314B] hover:bg-[#EFEAE0] rounded-md cursor-pointer"
+            className="lg:hidden p-2.5 text-white hover:bg-white/10 rounded-md cursor-pointer"
           >
             <MenuIcon className="w-6 h-6" />
           </button>
         </div>
       </header>
 
-      {/* UNIQUE MOBILE MENU #3: Dual-Panel Split Curtain */}
+      {/* UNIQUE MOBILE MENU #3: Dual-Panel Black Split Curtain */}
       <div
         ref={topCurtainRef}
-        className="fixed top-0 left-0 right-0 h-1/2 z-[98] bg-[#1B314B] lg:hidden invisible pointer-events-none"
+        className="fixed top-0 left-0 right-0 h-1/2 z-[98] bg-black lg:hidden invisible pointer-events-none"
       />
       <div
         ref={bottomCurtainRef}
-        className="fixed bottom-0 left-0 right-0 h-1/2 z-[98] bg-[#1B314B] lg:hidden invisible pointer-events-none"
+        className="fixed bottom-0 left-0 right-0 h-1/2 z-[98] bg-black lg:hidden invisible pointer-events-none"
       />
       <div
         ref={menuContentRef}
         className="fixed inset-0 z-[100] text-white p-6 flex flex-col justify-between lg:hidden overflow-y-auto invisible pointer-events-none"
       >
         <div className="flex items-center justify-between">
-          <span className="font-heading font-bold text-lg">
-            {CONTACT.brandName} &middot; Renton
-          </span>
+          <Image
+            src={CONTACT.logoWhite}
+            alt="Hunter's Extreme Cleaning Services"
+            width={175}
+            height={70}
+            className="h-10 w-auto object-contain"
+          />
           <button
             type="button"
             onClick={() => setMobileOpen(false)}
             aria-label="Close menu"
-            className="p-2 text-white/85 hover:text-white cursor-pointer"
+            className="p-2 text-white/85 hover:text-[#ffd700] cursor-pointer"
           >
             <CloseIcon className="w-6 h-6" />
           </button>
@@ -311,7 +315,7 @@ export function RentonHomepage() {
             >
               <span>Services</span>
               <ChevronDownIcon
-                className={`w-5 h-5 transition-transform ${
+                className={`w-5 h-5 text-[#ffd700] transition-transform ${
                   mobileServicesOpen ? "rotate-180" : ""
                 }`}
               />
@@ -323,7 +327,7 @@ export function RentonHomepage() {
                     key={s.id}
                     href="#services"
                     onClick={() => setMobileOpen(false)}
-                    className="text-sm text-[#D6E1EC] hover:text-[#F0BE73] py-1"
+                    className="text-sm text-white/85 hover:text-[#ffd700] py-1"
                   >
                     {s.title}
                   </a>
@@ -344,7 +348,7 @@ export function RentonHomepage() {
               key={item.href}
               href={item.href}
               onClick={() => setMobileOpen(false)}
-              className="font-heading font-semibold text-2xl text-white/95 hover:text-[#F0BE73]"
+              className="font-heading font-semibold text-2xl text-white/95 hover:text-[#ffd700]"
             >
               {item.label}
             </a>
@@ -354,7 +358,7 @@ export function RentonHomepage() {
         <div className="max-w-xs w-full mx-auto space-y-2.5 text-center">
           <a
             href={CONTACT.phoneHref}
-            className="block w-full bg-[#C98732] text-white font-semibold py-3.5 rounded-md"
+            className="block w-full bg-[#ffd700] text-black font-semibold py-3.5 rounded-md"
           >
             Call {CONTACT.phoneDisplay}
           </a>
@@ -368,34 +372,34 @@ export function RentonHomepage() {
       <section id="top" className="pt-12 pb-16 sm:pt-16 sm:pb-20">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="max-w-3xl mx-auto text-center">
-            <p className="ren-hero-anim text-xs sm:text-sm font-medium uppercase tracking-[0.2em] text-[#8A6126]">
-              Renton Cleaning &amp; Moving Services
+            <p className="ren-hero-anim inline-block bg-[#ffd700] text-black text-xs font-bold uppercase tracking-[0.2em] px-3.5 py-1 rounded">
+              Renton Cleaning Services
             </p>
-            <h1 className="ren-hero-anim mt-4 font-heading font-bold text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.12] text-[#1B314B]">
-              Clean rooms and careful moves for busy Renton households.
+            <h1 className="ren-hero-anim mt-5 font-heading font-bold text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.12] text-black">
+              Clean rooms and steady care for busy Renton households.
             </h1>
-            <p className="ren-hero-anim mt-5 text-base sm:text-lg text-[#4A5B6E] leading-relaxed">
-              Hunter&apos;s Extreme keeps homes, carpets, rentals, and small
-              offices clean across Renton without shortcuts or complicated
+            <p className="ren-hero-anim mt-5 text-base sm:text-lg text-neutral-700 leading-relaxed">
+              Hunter&apos;s Extreme keeps homes, carpets, empty turnovers, and
+              local offices clean across Renton without shortcuts or complicated
               contracts.
             </p>
             <div className="ren-hero-anim mt-8 flex flex-col sm:flex-row justify-center gap-3.5">
               <a
                 href={CONTACT.phoneHref}
-                className="inline-flex items-center justify-center bg-[#C98732] hover:bg-[#B07224] text-white font-semibold px-7 py-4 rounded-md transition-colors"
+                className="inline-flex items-center justify-center bg-[#ffd700] hover:bg-[#e6c200] text-black font-semibold px-7 py-4 rounded-md transition-colors"
               >
                 Call {CONTACT.phoneDisplay}
               </a>
               <a
                 href={CONTACT.emailHref}
-                className="inline-flex items-center justify-center border border-[#1B314B] text-[#1B314B] hover:bg-[#1B314B] hover:text-white font-semibold px-7 py-4 rounded-md transition-colors"
+                className="inline-flex items-center justify-center border-2 border-black text-black hover:bg-black hover:text-[#ffd700] font-semibold px-7 py-4 rounded-md transition-colors"
               >
                 Request Estimate by Email
               </a>
             </div>
           </div>
 
-          <div className="ren-hero-frame mt-10 sm:mt-14 relative aspect-[16/10] sm:aspect-[21/10] rounded-2xl overflow-hidden border border-[#DFD8CA] shadow-md">
+          <div className="ren-hero-frame mt-10 sm:mt-14 relative aspect-[16/10] sm:aspect-[21/10] rounded-2xl overflow-hidden border-2 border-black/15 shadow-md">
             <Image
               src="/images/hero-renton.jpg"
               alt="Clean open-concept living and dining room in Renton home"
@@ -411,13 +415,13 @@ export function RentonHomepage() {
       {/* 3. SERVICE AREAS — Prominent Highlighted Band + Marquee */}
       <section
         id="areas"
-        className="bg-[#EFE9DC] border-y border-[#DFD7C6] py-8 sm:py-10"
+        className="bg-[#F2F1EC] border-y border-black/15 py-8 sm:py-10"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <h2 className="font-heading font-bold text-base sm:text-lg text-[#1B314B]">
+          <h2 className="font-heading font-bold text-base sm:text-lg text-black">
             Local Areas We Serve Around Renton
           </h2>
-          <span className="text-xs sm:text-sm text-[#5A6B7E]">
+          <span className="text-xs sm:text-sm text-neutral-600">
             Same-week openings often available
           </span>
         </div>
@@ -426,10 +430,10 @@ export function RentonHomepage() {
           items={SERVICE_AREAS_BY_CITY.renton}
           highlightCity="Renton"
           duration={28}
-          itemClass="font-heading font-semibold text-xl sm:text-2xl text-[#1B314B]/80"
-          highlightClass="bg-[#1B314B] text-[#FBF9F5] px-4 py-1 rounded-md"
+          itemClass="font-heading font-semibold text-xl sm:text-2xl text-black/80"
+          highlightClass="bg-black text-[#ffd700] px-4 py-1 rounded-md font-bold"
           separator="|"
-          separatorClass="mx-5 text-[#B4A995]"
+          separatorClass="mx-5 text-black/30"
         />
       </section>
 
@@ -438,17 +442,17 @@ export function RentonHomepage() {
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="ren-reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-xl">
-              <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#8A6126]">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-600">
                 Our Services
               </p>
-              <h2 className="mt-3 font-heading font-bold text-2xl sm:text-4xl text-[#1B314B]">
-                Cleaning and moving tailored to what your space needs.
+              <h2 className="mt-3 font-heading font-bold text-2xl sm:text-4xl text-black">
+                Cleaning tailored to what your Renton space needs.
               </h2>
             </div>
 
             {/* Desktop Carousel Controls */}
             <div className="hidden lg:flex items-center gap-3">
-              <span className="text-sm font-medium text-[#5A6B7E] mr-2">
+              <span className="text-sm font-semibold text-neutral-600 mr-2">
                 0{slideIdx + 1} / 0{maxSlide + 1}
               </span>
               <button
@@ -456,7 +460,7 @@ export function RentonHomepage() {
                 onClick={() => setSlideIdx((s) => Math.max(0, s - 1))}
                 disabled={slideIdx === 0}
                 aria-label="Previous service slide"
-                className="w-11 h-11 rounded-full border border-[#1B314B] flex items-center justify-center text-[#1B314B] hover:bg-[#1B314B] hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                className="w-11 h-11 rounded-full border-2 border-black flex items-center justify-center text-black hover:bg-black hover:text-[#ffd700] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
               >
                 <ChevronLeftIcon className="w-5 h-5" />
               </button>
@@ -465,7 +469,7 @@ export function RentonHomepage() {
                 onClick={() => setSlideIdx((s) => Math.min(maxSlide, s + 1))}
                 disabled={slideIdx === maxSlide}
                 aria-label="Next service slide"
-                className="w-11 h-11 rounded-full border border-[#1B314B] flex items-center justify-center text-[#1B314B] hover:bg-[#1B314B] hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                className="w-11 h-11 rounded-full border-2 border-black flex items-center justify-center text-black hover:bg-black hover:text-[#ffd700] disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
               >
                 <ChevronRightIcon className="w-5 h-5" />
               </button>
@@ -477,7 +481,7 @@ export function RentonHomepage() {
             {services.map((service) => (
               <article
                 key={service.id}
-                className="bg-white rounded-xl border border-[#E3DDD1] overflow-hidden"
+                className="bg-white rounded-xl border border-black/15 overflow-hidden"
               >
                 <div className="relative aspect-[4/3]">
                   <Image
@@ -489,13 +493,13 @@ export function RentonHomepage() {
                   />
                 </div>
                 <div className="p-6">
-                  <h3 className="font-heading font-bold text-xl text-[#1B314B]">
+                  <h3 className="font-heading font-bold text-xl text-black">
                     {service.title}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[#4A5B6E]">
+                  <p className="mt-2.5 text-sm leading-relaxed text-neutral-700">
                     {service.shortDesc}
                   </p>
-                  <ul className="mt-4 pt-4 border-t border-[#EFEAE0] space-y-1.5 text-sm text-[#2A3F57]">
+                  <ul className="mt-4 pt-4 border-t border-black/10 space-y-1.5 text-sm text-neutral-800">
                     {service.highlights.map((h) => (
                       <li key={h}>&mdash; {h}</li>
                     ))}
@@ -514,7 +518,7 @@ export function RentonHomepage() {
               {services.map((service, idx) => (
                 <article
                   key={service.id}
-                  className="shrink-0 w-[42%] bg-white rounded-2xl border border-[#E3DDD1] overflow-hidden flex flex-col"
+                  className="shrink-0 w-[42%] bg-white rounded-2xl border border-black/15 overflow-hidden flex flex-col"
                 >
                   <div className="relative aspect-[16/10] w-full">
                     <Image
@@ -527,26 +531,26 @@ export function RentonHomepage() {
                   </div>
                   <div className="p-7 flex-1 flex flex-col justify-between">
                     <div>
-                      <span className="text-xs font-semibold uppercase tracking-widest text-[#C98732]">
+                      <span className="inline-block text-xs font-bold uppercase tracking-widest bg-[#ffd700] text-black px-2.5 py-0.5 rounded">
                         0{idx + 1}
                       </span>
-                      <h3 className="mt-1.5 font-heading font-bold text-2xl text-[#1B314B]">
+                      <h3 className="mt-2.5 font-heading font-bold text-2xl text-black">
                         {service.title}
                       </h3>
-                      <p className="mt-3 text-sm leading-relaxed text-[#4A5B6E]">
+                      <p className="mt-3 text-sm leading-relaxed text-neutral-700">
                         {service.details}
                       </p>
-                      <ul className="mt-4 space-y-1.5 text-sm text-[#2A3F57]">
+                      <ul className="mt-4 space-y-1.5 text-sm text-neutral-800">
                         {service.highlights.map((h) => (
                           <li key={h}>&mdash; {h}</li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="mt-6 pt-4 border-t border-[#EFEAE0]">
+                    <div className="mt-6 pt-4 border-t border-black/10">
                       <a
                         href={CONTACT.phoneHref}
-                        className="text-sm font-semibold text-[#1B314B] hover:text-[#C98732] underline underline-offset-4"
+                        className="text-sm font-semibold text-black underline decoration-[#ffd700] decoration-2 underline-offset-4 hover:bg-[#ffd700] px-1 transition-colors"
                       >
                         Call about {service.title}
                       </a>
@@ -562,33 +566,34 @@ export function RentonHomepage() {
       {/* 5. 4 SIMPLE STEPS — Vertical Editorial Timeline */}
       <section
         id="steps"
-        className="py-16 sm:py-24 bg-white border-y border-[#E3DDD1]"
+        className="py-16 sm:py-24 bg-white border-y border-black/10"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
           <div className="ren-reveal lg:col-span-5 lg:sticky lg:top-28 self-start">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#8A6126]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-600">
               From Contact to Finished Job
             </p>
-            <h2 className="mt-3 font-heading font-bold text-2xl sm:text-4xl text-[#1B314B] leading-tight">
+            <h2 className="mt-3 font-heading font-bold text-2xl sm:text-4xl text-black leading-tight">
               Four clear steps, zero guesswork.
             </h2>
-            <p className="mt-4 text-base text-[#4A5B6E] leading-relaxed">
+            <p className="mt-4 text-base text-neutral-700 leading-relaxed">
               Whether it is a one-time deep clean in Renton Highlands or a full
-              move-out in Kennydale, we follow the same calm process every time.
+              move in &amp; move out clean in Kennydale, we follow the same calm
+              process every time.
             </p>
           </div>
 
-          <div className="lg:col-span-7 border-l-2 border-[#E3DDD1] pl-6 sm:pl-10 space-y-10">
+          <div className="lg:col-span-7 border-l-2 border-black pl-6 sm:pl-10 space-y-10">
             {steps.map((step) => (
               <div key={step.number} className="ren-reveal relative">
-                <span className="absolute -left-[35px] sm:-left-[51px] top-0.5 w-5 h-5 rounded-full bg-[#C98732] border-4 border-white" />
-                <span className="text-xs font-bold uppercase tracking-[0.16em] text-[#8A6126]">
+                <span className="absolute -left-[35px] sm:-left-[51px] top-0.5 w-5 h-5 rounded-full bg-[#ffd700] border-4 border-black" />
+                <span className="text-xs font-bold uppercase tracking-[0.16em] text-neutral-600">
                   Step {step.number}
                 </span>
-                <h3 className="mt-1 font-heading font-bold text-xl sm:text-2xl text-[#1B314B]">
+                <h3 className="mt-1 font-heading font-bold text-xl sm:text-2xl text-black">
                   {step.title}
                 </h3>
-                <p className="mt-2 text-base leading-relaxed text-[#4A5B6E]">
+                <p className="mt-2 text-base leading-relaxed text-neutral-700">
                   {step.description}
                 </p>
               </div>
@@ -597,8 +602,8 @@ export function RentonHomepage() {
         </div>
       </section>
 
-      {/* 6. ABOUT US */}
-      <section id="about" className="py-16 sm:py-24 bg-[#1B314B] text-white">
+      {/* 6. ABOUT US — Pure Black Editorial Band */}
+      <section id="about" className="py-16 sm:py-24 bg-black text-white">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           <div className="ren-reveal lg:col-span-6">
             <div className="relative aspect-[4/3] rounded-xl overflow-hidden border border-white/15">
@@ -613,7 +618,7 @@ export function RentonHomepage() {
           </div>
 
           <div className="ren-reveal lg:col-span-6">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#F0BE73]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#ffd700]">
               About Us
             </p>
             <h2 className="mt-3 font-heading font-bold text-2xl sm:text-4xl text-white leading-tight">
@@ -622,12 +627,13 @@ export function RentonHomepage() {
             <p className="mt-5 text-base leading-relaxed text-white/80">
               Hunter&apos;s Extreme isn&apos;t a national franchise reading off a
               script. We work directly with homeowners, renters, property
-              managers, and local businesses across Renton and the South Sound.
+              managers, and local businesses across Renton and South King
+              County.
             </p>
             <p className="mt-4 text-base leading-relaxed text-white/80">
               Our goal is simple: arrive on schedule, clean thoroughly without
-              leaving chemical odors behind, and check the finished rooms with
-              you before we leave.
+              leaving heavy chemical odors behind, and check the finished rooms
+              with you before we leave.
             </p>
           </div>
         </div>
@@ -637,10 +643,10 @@ export function RentonHomepage() {
       <section id="why-us" className="py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
           <div className="ren-reveal max-w-2xl">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#8A6126]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-600">
               Why Renton Chooses Us
             </p>
-            <h2 className="mt-3 font-heading font-bold text-2xl sm:text-4xl text-[#1B314B]">
+            <h2 className="mt-3 font-heading font-bold text-2xl sm:text-4xl text-black">
               Local roots and clear accountability.
             </h2>
           </div>
@@ -656,8 +662,8 @@ export function RentonHomepage() {
                 text: "Counters, trim, switches, vents, and floors get cleaned carefully on every visit.",
               },
               {
-                title: "Moving + cleaning combined",
-                text: "Book one crew for local moving and full move-out cleaning without juggling schedules.",
+                title: "Turnovers & carpets together",
+                text: "Book move in & move out cleaning alongside carpet extraction without juggling two crews.",
               },
               {
                 title: "Clear direct contact",
@@ -666,15 +672,15 @@ export function RentonHomepage() {
             ].map((item, idx) => (
               <div
                 key={item.title}
-                className="ren-reveal bg-white p-6 rounded-xl border border-[#E3DDD1]"
+                className="ren-reveal bg-white p-6 rounded-xl border border-black/15"
               >
-                <span className="text-xs font-bold text-[#C98732]">
+                <span className="inline-block text-xs font-bold bg-[#ffd700] text-black px-2 py-0.5 rounded">
                   0{idx + 1}
                 </span>
-                <h3 className="mt-2 font-heading font-bold text-lg text-[#1B314B]">
+                <h3 className="mt-3 font-heading font-bold text-lg text-black">
                   {item.title}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-[#4A5B6E]">
+                <p className="mt-2 text-sm leading-relaxed text-neutral-700">
                   {item.text}
                 </p>
               </div>
@@ -685,7 +691,7 @@ export function RentonHomepage() {
             <GoogleMapEmbed
               query="Renton, WA"
               title="Hunter's Extreme service area map centered on Renton, WA"
-              className="w-full h-[340px] sm:h-[420px] rounded-2xl border border-[#DFD7C6]"
+              className="w-full h-[340px] sm:h-[420px] rounded-2xl border border-black/15"
             />
           </div>
         </div>
@@ -694,17 +700,17 @@ export function RentonHomepage() {
       {/* 8. BEFORE & AFTER */}
       <section
         id="before-after"
-        className="py-16 sm:py-24 bg-[#EFE9DC] border-y border-[#DFD7C6]"
+        className="py-16 sm:py-24 bg-[#F2F1EC] border-y border-black/10"
       >
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           <div className="ren-reveal lg:col-span-4">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#8A6126]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-600">
               Before &amp; After
             </p>
-            <h2 className="mt-3 font-heading font-bold text-2xl sm:text-4xl text-[#1B314B] leading-tight">
+            <h2 className="mt-3 font-heading font-bold text-2xl sm:text-4xl text-black leading-tight">
               Visible results on kitchens and carpets.
             </h2>
-            <p className="mt-4 text-base text-[#4A5B6E] leading-relaxed">
+            <p className="mt-4 text-base text-neutral-700 leading-relaxed">
               Choose a room and slide across to see how daily buildup and
               foot-traffic soil clear up after a detailed visit.
             </p>
@@ -713,10 +719,10 @@ export function RentonHomepage() {
           <div className="ren-reveal lg:col-span-8">
             <BeforeAfterSlider
               pairs={beforeAfter}
-              accentBgClass="bg-[#1B314B]"
-              accentTextClass="text-white"
-              activeTabClass="bg-[#1B314B] text-white"
-              inactiveTabClass="bg-white text-[#1B314B] border border-[#DDD5C5] hover:bg-[#F7F3EA]"
+              accentBgClass="bg-black"
+              accentTextClass="text-[#ffd700]"
+              activeTabClass="bg-black text-[#ffd700]"
+              inactiveTabClass="bg-white text-black border border-black/15 hover:bg-[#ECEBE6]"
               roundedClass="rounded-xl"
             />
           </div>
@@ -724,23 +730,23 @@ export function RentonHomepage() {
       </section>
 
       {/* 9. FAQS */}
-      <section id="faq" className="py-16 sm:py-24 bg-[#FBF9F5]">
+      <section id="faq" className="py-16 sm:py-24 bg-[#FAF9F6]">
         <div className="max-w-4xl mx-auto px-5 sm:px-8">
           <div className="ren-reveal text-center mb-10">
-            <p className="text-xs font-medium uppercase tracking-[0.18em] text-[#8A6126]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-neutral-600">
               FAQs
             </p>
-            <h2 className="mt-3 font-heading font-bold text-2xl sm:text-4xl text-[#1B314B]">
+            <h2 className="mt-3 font-heading font-bold text-2xl sm:text-4xl text-black">
               Straight answers to common questions.
             </h2>
           </div>
 
-          <div className="ren-reveal bg-white rounded-2xl border border-[#E3DDD1] px-6 sm:px-10 py-3">
+          <div className="ren-reveal bg-white rounded-2xl border border-black/15 px-6 sm:px-10 py-3">
             <FaqAccordion
               items={faqs}
-              borderClass="border-[#EDE7DA]"
-              questionClass="text-[#1B314B]"
-              answerClass="text-[#4A5B6E]"
+              borderClass="border-black/10"
+              questionClass="text-black"
+              answerClass="text-neutral-700"
             />
           </div>
         </div>
@@ -748,9 +754,9 @@ export function RentonHomepage() {
 
       {/* 10. CALL TO ACTION */}
       <section className="pb-16 sm:pb-24 px-5 sm:px-8">
-        <div className="max-w-7xl mx-auto bg-[#1B314B] text-white rounded-2xl p-8 sm:p-14 text-center">
+        <div className="max-w-7xl mx-auto bg-black text-white rounded-2xl p-8 sm:p-14 text-center border-b-4 border-[#ffd700]">
           <h2 className="font-heading font-bold text-2xl sm:text-4xl leading-tight max-w-2xl mx-auto">
-            Book your Renton cleaning or moving crew today.
+            Book your Renton cleaning crew today.
           </h2>
           <p className="mt-4 text-base sm:text-lg text-white/80 max-w-xl mx-auto">
             Quick quotes over the phone or by email &mdash; no obligation.
@@ -758,13 +764,13 @@ export function RentonHomepage() {
           <div className="mt-8 flex flex-col sm:flex-row justify-center gap-4">
             <a
               href={CONTACT.phoneHref}
-              className="inline-flex items-center justify-center bg-[#C98732] hover:bg-[#B07224] text-white font-semibold px-8 py-4 rounded-md transition-colors"
+              className="inline-flex items-center justify-center bg-[#ffd700] hover:bg-[#e6c200] text-black font-semibold px-8 py-4 rounded-md transition-colors"
             >
               Call {CONTACT.phoneDisplay}
             </a>
             <a
               href={CONTACT.emailHref}
-              className="inline-flex items-center justify-center border border-white/40 hover:bg-white hover:text-[#1B314B] text-white font-semibold px-8 py-4 rounded-md transition-colors"
+              className="inline-flex items-center justify-center border border-white/40 hover:border-[#ffd700] hover:text-[#ffd700] text-white font-semibold px-8 py-4 rounded-md transition-colors"
             >
               {CONTACT.email}
             </a>
@@ -772,26 +778,30 @@ export function RentonHomepage() {
         </div>
       </section>
 
-      {/* 11. FOOTER */}
-      <footer className="bg-[#122236] text-white/75 pt-14 pb-24">
+      {/* 11. FOOTER — Pure Black background for white transparent logo */}
+      <footer className="bg-black text-white/75 pt-14 pb-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
           <div>
-            <p className="font-heading font-bold text-lg text-white">
-              {CONTACT.brandName}
-            </p>
-            <p className="mt-3 text-sm text-white/65 leading-relaxed">
-              House cleaning, carpet cleaning, moving, move-out clean, and
-              commercial cleaning serving Renton and South King County.
+            <Image
+              src={CONTACT.logoWhite}
+              alt="Hunter's Extreme Cleaning Services"
+              width={200}
+              height={150}
+              className="h-20 w-auto object-contain"
+            />
+            <p className="mt-4 text-sm text-white/65 leading-relaxed">
+              House cleaning, carpet cleaning, move in &amp; move out cleaning,
+              and commercial cleaning serving Renton and South King County.
             </p>
           </div>
           <div>
-            <p className="font-heading font-semibold text-sm uppercase tracking-wider text-white">
+            <p className="font-heading font-semibold text-sm uppercase tracking-wider text-[#ffd700]">
               Services
             </p>
             <ul className="mt-3 space-y-2 text-sm">
               {services.map((s) => (
                 <li key={s.id}>
-                  <a href="#services" className="hover:text-white">
+                  <a href="#services" className="hover:text-[#ffd700]">
                     {s.title}
                   </a>
                 </li>
@@ -799,7 +809,7 @@ export function RentonHomepage() {
             </ul>
           </div>
           <div>
-            <p className="font-heading font-semibold text-sm uppercase tracking-wider text-white">
+            <p className="font-heading font-semibold text-sm uppercase tracking-wider text-[#ffd700]">
               Renton Neighborhoods
             </p>
             <p className="mt-3 text-sm text-white/65 leading-relaxed">
@@ -808,17 +818,20 @@ export function RentonHomepage() {
             </p>
           </div>
           <div>
-            <p className="font-heading font-semibold text-sm uppercase tracking-wider text-white">
+            <p className="font-heading font-semibold text-sm uppercase tracking-wider text-[#ffd700]">
               Contact
             </p>
             <div className="mt-3 space-y-2 text-sm">
               <p>
-                <a href={CONTACT.phoneHref} className="hover:text-white">
+                <a href={CONTACT.phoneHref} className="hover:text-[#ffd700]">
                   {CONTACT.phoneDisplay}
                 </a>
               </p>
               <p>
-                <a href={CONTACT.emailHref} className="hover:text-white break-all">
+                <a
+                  href={CONTACT.emailHref}
+                  className="hover:text-[#ffd700] break-all"
+                >
                   {CONTACT.email}
                 </a>
               </p>
@@ -826,8 +839,10 @@ export function RentonHomepage() {
             </div>
           </div>
         </div>
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 mt-12 pt-6 border-t border-white/10 text-xs text-white/50 flex flex-col sm:flex-row justify-between gap-2">
-          <span>&copy; {new Date().getFullYear()} {CONTACT.brandName}</span>
+        <div className="max-w-7xl mx-auto px-5 sm:px-8 mt-12 pt-6 border-t border-white/15 text-xs text-white/50 flex flex-col sm:flex-row justify-between gap-2">
+          <span>
+            &copy; {new Date().getFullYear()} {CONTACT.brandName}
+          </span>
           <span>Renton, Washington</span>
         </div>
       </footer>

@@ -50,37 +50,24 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
           "Gentle around family members and pets",
         ],
         image: "/images/service-carpet-cleaning.jpg",
-        imageAlt: "Freshly deep-cleaned beige living room carpet with clean lines",
+        imageAlt:
+          "Freshly deep-cleaned beige living room carpet with clean lines",
       },
       {
-        id: "moving",
-        title: "Moving",
+        id: "move-in-move-out",
+        title: "Move In & Move Out",
         shortDesc:
-          "Careful local loading, driving, and room-by-room unloading for homes and apartments in Pierce County.",
+          "Top-to-bottom empty-home cleaning before you unpack boxes or before final key handoff in Puyallup.",
         details:
-          "We wrap furniture with padded blankets, protect corners and entry floors, load boxes sensibly, and place heavy pieces where you want them in your new place.",
-        highlights: [
-          "Houses, townhomes, and apartment moves",
-          "Furniture padding and doorway protection",
-          "Easy to combine with a move-out clean",
-        ],
-        image: "/images/service-moving.jpg",
-        imageAlt: "Neatly taped moving boxes and folded blankets in a bright foyer",
-      },
-      {
-        id: "move-out-clean",
-        title: "Move Out Clean",
-        shortDesc:
-          "Top-to-bottom empty-home cleaning covering inside cabinets, ovens, closets, and baseboards before key handoff.",
-        details:
-          "When you are closing on a South Hill house or turning in rental keys downtown, we clean the spots everyday upkeep skips so the space is genuinely ready for the next walkthrough.",
+          "Whether you are settling into a South Hill house or turning in rental keys downtown, we clean inside cabinets, ovens, refrigerators, closets, baseboards, and window tracks thoroughly.",
         highlights: [
           "Inside kitchen and bath cabinets and drawers",
           "Oven interior, refrigerator shelves, and vents",
           "Window tracks, blinds, doors, and floors",
         ],
         image: "/images/service-move-out.jpg",
-        imageAlt: "Empty sunlit apartment room with gleaming clean hardwood floors",
+        imageAlt:
+          "Empty sunlit apartment room with gleaming clean hardwood floors",
       },
       {
         id: "commercial-cleaning",
@@ -103,7 +90,7 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
         number: "01",
         title: "Call or Email Us",
         description:
-          "Reach us at (253) 239-8719 or NickHunter70@gmail.com and share which rooms or services are on your list.",
+          "Reach us at (253) 239-8719 or NickHunter70@gmail.com and share which rooms or cleaning services are on your list.",
       },
       {
         number: "02",
@@ -142,7 +129,8 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
           "Dark hallway traffic lanes and coffee marks lifted with warm-water extraction and fresh grooming.",
         beforeImage: "/images/before-carpet.jpg",
         afterImage: "/images/service-carpet-cleaning.jpg",
-        beforeAlt: "Worn beige hallway carpet with traffic paths before cleaning",
+        beforeAlt:
+          "Worn beige hallway carpet with traffic paths before cleaning",
         afterAlt: "Bright freshly extracted beige carpet with clean groom lines",
       },
     ],
@@ -153,14 +141,15 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
           "No. We show up with our own vacuums, fresh microfiber cloths, mops, and solutions. If you prefer a particular wood or stone cleaner on your surfaces, leave it on the counter and we will use it.",
       },
       {
-        question: "Can one crew handle both moving and move-out cleaning in Puyallup?",
+        question:
+          "Can you clean carpets during a move in & move out visit in Puyallup?",
         answer:
-          "Yes. Many South Hill and Sumner families book our moving crew first and have us follow right behind with the empty-home clean and carpet extraction.",
+          "Yes. Many South Hill and Sumner families book an empty-home move in & move out clean and have us extract the carpets at the very end so no shoes cross fresh fibers.",
       },
       {
         question: "How early should I book a Puyallup appointment?",
         answer:
-          "A few days ahead usually works for standard house or carpet cleaning. For end-of-month moves and full move-out cleans, calling one to two weeks ahead gives you more open slots.",
+          "A few days ahead usually works for standard house or carpet cleaning. For end-of-month move in & move out cleans, calling one to two weeks ahead gives you more open slots.",
       },
       {
         question: "Do I need to stay at the house while you work?",
@@ -168,7 +157,7 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
           "Not at all. You can greet us at the door or share keypad instructions, then return once everything is locked up and clean.",
       },
       {
-        question: "How do you price a cleaning or moving job?",
+        question: "How do you price a cleaning job in Puyallup?",
         answer:
           "Call (253) 239-8719 or email NickHunter70@gmail.com with your approximate square footage and what you want done, and we will give you a straightforward estimate.",
       },
@@ -208,27 +197,12 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
         imageAlt: "Freshly cleaned residential living room carpet",
       },
       {
-        id: "moving",
-        title: "Moving",
+        id: "move-in-move-out",
+        title: "Move In & Move Out",
         shortDesc:
-          "Dependable local moving across Tacoma neighborhoods — careful on narrow stairs, porches, and hallways.",
+          "Detailed empty-residence cleaning for fresh move-ins, landlord checklists, property turnovers, and home sales.",
         details:
-          "From North End craftsman stairs to Proctor apartments, we wrap heavy items in moving blankets, protect floors, and unload boxes into the rooms where they belong.",
-        highlights: [
-          "Experienced with older homes and tight entries",
-          "Blanket wrapping for tables, dressers, and frames",
-          "Optional follow-up move-out clean",
-        ],
-        image: "/images/service-moving.jpg",
-        imageAlt: "Neat taped moving boxes stacked cleanly in a foyer",
-      },
-      {
-        id: "move-out-clean",
-        title: "Move Out Clean",
-        shortDesc:
-          "Detailed empty-residence cleaning built for landlord checklists, property turnovers, and home sales.",
-        details:
-          "Once furniture is out, every smudge and dust line shows. We clean inside cupboards, scrub ovens and refrigerators, wipe window sills, and finish every floor cleanly.",
+          "Once furniture is out — or right before yours arrives — every smudge and dust line shows. We clean inside cupboards, scrub ovens and refrigerators, wipe window sills, and finish every floor cleanly.",
         highlights: [
           "Full cupboard, pantry, and closet wipe-down",
           "Deep oven, fridge, and hood degreasing",
@@ -250,7 +224,8 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
           "Direct local contact whenever needs change",
         ],
         image: "/images/service-commercial.jpg",
-        imageAlt: "Spotless local commercial office lobby and glass meeting room",
+        imageAlt:
+          "Spotless local commercial office lobby and glass meeting room",
       },
     ],
     steps: [
@@ -258,7 +233,7 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
         number: "01",
         title: "Tell Us What You Need",
         description:
-          "Call (253) 239-8719 or write NickHunter70@gmail.com with your Tacoma neighborhood and the work you want handled.",
+          "Call (253) 239-8719 or write NickHunter70@gmail.com with your Tacoma neighborhood and the rooms you want cleaned.",
       },
       {
         number: "02",
@@ -297,23 +272,27 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
           "Tracked-in soil and flattened fibers along a busy walkway lifted clean and brushed even.",
         beforeImage: "/images/before-carpet.jpg",
         afterImage: "/images/service-carpet-cleaning.jpg",
-        beforeAlt: "Soiled hallway carpet showing dark traffic paths before extraction",
+        beforeAlt:
+          "Soiled hallway carpet showing dark traffic paths before extraction",
         afterAlt: "Clean refreshed hallway carpet after hot-water extraction",
       },
     ],
     faqs: [
       {
-        question: "Are you careful with older hardwood floors and wood trim in Tacoma homes?",
+        question:
+          "Are you careful with older hardwood floors and wood trim in Tacoma homes?",
         answer:
           "Yes. Many North End, Proctor, and Stadium District homes have original fir or oak floors. We use damp microfiber methods and gentle cleaners instead of harsh soaking mops.",
       },
       {
-        question: "Do you clean both apartments and full family homes in Tacoma?",
+        question:
+          "Do you clean both apartments and full family homes in Tacoma?",
         answer:
-          "We clean single-bedroom apartments, multi-story craftsman houses, rental turnovers, and small commercial spaces across Tacoma, University Place, and Fircrest.",
+          "We clean single-bedroom apartments, multi-story craftsman houses, move in & move out turnovers, and small commercial spaces across Tacoma, University Place, and Fircrest.",
       },
       {
-        question: "Can I pair carpet cleaning with a move-out clean?",
+        question:
+          "Can I pair carpet cleaning with a move in & move out clean?",
         answer:
           "Yes. Scheduling both together saves a second trip — we finish dusting and scrubbing first, then extract the carpets last so nobody walks across fresh fibers.",
       },
@@ -338,7 +317,7 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
         shortDesc:
           "Practical home cleaning for Renton families who want kitchens, baths, and living areas kept in good order.",
         details:
-          "Whether you want bi-weekly help to stay ahead of laundry-week dust or a thorough seasonal reset, we clean kitchens, bathrooms, bedrooms, and floors with steady focus.",
+          "Whether you want bi-weekly help to stay ahead of weekly dust or a thorough seasonal reset, we clean kitchens, bathrooms, bedrooms, and floors with steady focus.",
         highlights: [
           "Weekly, bi-weekly, or single-visit options",
           "Clean counters, appliances, sinks, and tubs",
@@ -357,40 +336,26 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
         highlights: [
           "Pre-spotting on stairs and play areas",
           "Low-residue extraction for cleaner fibers",
-          "Works well for both upkeep and move-outs",
+          "Works well for routine care and turnovers",
         ],
         image: "/images/service-carpet-cleaning.jpg",
         imageAlt: "Clean freshly groomed beige residential carpet",
       },
       {
-        id: "moving",
-        title: "Moving",
+        id: "move-in-move-out",
+        title: "Move In & Move Out",
         shortDesc:
-          "Organized local moves around Renton and South King County — loaded securely and placed room by room.",
+          "Empty-unit and empty-house cleaning built to leave Renton rentals and newly purchased homes fresh and inspection ready.",
         details:
-          "Moving day runs smoother when nothing gets rushed. We blanket-wrap furniture, stack boxes securely, and place your belongings right where you need them.",
-        highlights: [
-          "Home, townhome, and condo relocations",
-          "Padded protection for furniture and railings",
-          "Smooth handoff into move-out cleaning",
-        ],
-        image: "/images/service-moving.jpg",
-        imageAlt: "Packed moving boxes and blankets neatly arranged by doorway",
-      },
-      {
-        id: "move-out-clean",
-        title: "Move Out Clean",
-        shortDesc:
-          "Empty-unit and empty-house cleaning designed to leave rentals and listings inspection ready.",
-        details:
-          "We clean inside every cabinet and drawer, tackle oven and fridge buildup, wipe baseboards and doors, and wash floors so you can hand over keys with confidence.",
+          "We clean inside every cabinet and drawer, tackle oven and fridge buildup, wipe baseboards and doors, and wash floors so you can unpack into a fresh space or hand back keys with confidence.",
         highlights: [
           "Cabinets, drawers, and pantry shelves wiped inside",
           "Inside oven, fridge, microwave, and range hood",
           "Baseboards, window tracks, fixtures, and floors",
         ],
         image: "/images/service-move-out.jpg",
-        imageAlt: "Empty spotless apartment living space with shining wood floors",
+        imageAlt:
+          "Empty spotless apartment living space with shining wood floors",
       },
       {
         id: "commercial-cleaning",
@@ -413,7 +378,7 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
         number: "01",
         title: "Send a Quick Note or Call",
         description:
-          "Contact (253) 239-8719 or NickHunter70@gmail.com with your Renton area, home size, and service needed.",
+          "Contact (253) 239-8719 or NickHunter70@gmail.com with your Renton area, home size, and cleaning service needed.",
       },
       {
         number: "02",
@@ -452,7 +417,8 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
           "Foot-traffic darkening and an old coffee spot extracted evenly down to bright carpet fibers.",
         beforeImage: "/images/before-carpet.jpg",
         afterImage: "/images/service-carpet-cleaning.jpg",
-        beforeAlt: "Dull traffic-worn hallway carpet with stain before cleaning",
+        beforeAlt:
+          "Dull traffic-worn hallway carpet with stain before cleaning",
         afterAlt: "Freshly extracted and groomed living room carpet",
       },
     ],
@@ -463,19 +429,21 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
           "We serve all of Renton including Renton Highlands, Kennydale, Fairwood, Benson Hill, Talbot Hill, and downtown, along with nearby Tukwila and Kent.",
       },
       {
-        question: "Can I schedule a one-time deep clean without signing a recurring contract?",
+        question:
+          "Can I schedule a one-time deep clean without signing a recurring contract?",
         answer:
-          "Yes. You are never locked into a subscription. Book a single house clean, carpet extraction, or move-out clean whenever you need one.",
+          "Yes. You are never locked into a subscription. Book a single house clean, carpet extraction, or move in & move out clean whenever you need one.",
       },
       {
-        question: "What is included in a Renton move-out clean?",
+        question: "What is included in a Renton move in & move out clean?",
         answer:
           "It covers empty-home details: inside all cabinets and drawers, inside the oven and fridge, baseboards, doors, window sills, bathrooms, and all floors.",
       },
       {
-        question: "How should I prepare before your carpet cleaning crew arrives?",
+        question:
+          "How should I prepare before your carpet cleaning crew arrives?",
         answer:
-          "Moving small floor items like shoes, cords, or lightweight chairs out of the way helps us clean edge to edge smoothly. We can work carefully around heavier furniture.",
+          "Clearing small floor items like shoes, cords, or lightweight chairs helps us clean edge to edge smoothly. We can work carefully around heavier furniture.",
       },
       {
         question: "Do you handle evening cleaning for Renton offices?",
@@ -515,37 +483,23 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
           "Low-moisture rinse suited for city apartments",
         ],
         image: "/images/service-carpet-cleaning.jpg",
-        imageAlt: "Freshly extracted neutral residential carpet with groom marks",
+        imageAlt:
+          "Freshly extracted neutral residential carpet with groom marks",
       },
       {
-        id: "moving",
-        title: "Moving",
+        id: "move-in-move-out",
+        title: "Move In & Move Out",
         shortDesc:
-          "Careful local moving built for Seattle streets, townhome stairs, and condo elevator windows.",
+          "Full empty-unit cleaning tailored to Seattle lease turnovers, fresh condo move-ins, and listing prep.",
         details:
-          "We plan around loading zones and tight corners, pad furniture thoroughly, protect walls and floors, and place boxes cleanly in each room of your new home.",
-        highlights: [
-          "Townhome stairs and condo move coordination",
-          "Blanket-wrapped furniture and floor runners",
-          "Available alongside move-out cleaning",
-        ],
-        image: "/images/service-moving.jpg",
-        imageAlt: "Neatly taped moving boxes stacked cleanly in sunlit entryway",
-      },
-      {
-        id: "move-out-clean",
-        title: "Move Out Clean",
-        shortDesc:
-          "Full empty-unit cleaning tailored to Seattle lease turnovers and home listing prep.",
-        details:
-          "Landlords and buyers check inside appliances, cabinets, closets, and window tracks. We work through every room from ceiling vents to floors after your move.",
+          "Landlords and new homeowners check inside appliances, cabinets, closets, and window tracks. We work through every room from ceiling vents to floors so the unit starts spotless.",
         highlights: [
           "Inside cabinets, drawers, and bedroom closets",
           "Oven, fridge, dishwasher rim, and range hood",
           "Window tracks, baseboards, baths, and floors",
         ],
         image: "/images/service-move-out.jpg",
-        imageAlt: "Empty sunlit apartment room after move-out cleaning",
+        imageAlt: "Empty sunlit apartment room after move in and move out clean",
       },
       {
         id: "commercial-cleaning",
@@ -568,7 +522,7 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
         number: "01",
         title: "Reach Out Directly",
         description:
-          "Call (253) 239-8719 or email NickHunter70@gmail.com with your Seattle neighborhood, access notes, and service needs.",
+          "Call (253) 239-8719 or email NickHunter70@gmail.com with your Seattle neighborhood, access notes, and cleaning needs.",
       },
       {
         number: "02",
@@ -597,7 +551,8 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
           "Grease spots on glass stovetops and counter stains cleaned down to a clear, dry finish.",
         beforeImage: "/images/before-kitchen.jpg",
         afterImage: "/images/service-house-cleaning.jpg",
-        beforeAlt: "Residential kitchen countertop and glass cooktop before cleaning",
+        beforeAlt:
+          "Residential kitchen countertop and glass cooktop before cleaning",
         afterAlt: "Spotless cleaned residential kitchen counter and sink",
       },
       {
@@ -613,7 +568,8 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
     ],
     faqs: [
       {
-        question: "How do you handle Seattle street parking or building entry codes?",
+        question:
+          "How do you handle Seattle street parking or building entry codes?",
         answer:
           "Just share any parking tips, callbox numbers, or lockbox instructions when you book. We note them ahead of time so arrival goes smoothly.",
       },
@@ -623,9 +579,10 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
           "Yes. We clean three- and four-level townhomes regularly, including stair treads, handrails, half-baths, and top-floor bedrooms.",
       },
       {
-        question: "Can you clean after my Seattle apartment lease move-out?",
+        question:
+          "Can you clean my Seattle apartment before I unpack or right after a lease ends?",
         answer:
-          "Yes. Once your furniture and boxes are out, we handle the full empty-unit clean — inside appliances, cabinets, blinds, baseboards, and carpets if needed.",
+          "Yes. Our move in & move out clean handles empty units from top to bottom — inside appliances, cabinets, blinds, baseboards, and carpets if needed.",
       },
       {
         question: "Can you clean while I work from home?",
@@ -673,27 +630,12 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
         imageAlt: "Clean freshly groomed living room carpet in sunlit home",
       },
       {
-        id: "moving",
-        title: "Moving",
+        id: "move-in-move-out",
+        title: "Move In & Move Out",
         shortDesc:
-          "Careful local moving for Bonney Lake, Tehaleh, and East Pierce County homes without the stress.",
+          "Complete empty-house cleaning for Bonney Lake buyers, sellers, and renters getting ready for walkthroughs.",
         details:
-          "We protect wide entryways and fresh flooring, blanket-wrap furniture, load boxes neatly, and set each item in the right room at your next house.",
-        highlights: [
-          "Single-family homes, townhomes, and local moves",
-          "Padded protection for furniture and stair rails",
-          "Pair with move-out cleaning in one booking",
-        ],
-        image: "/images/service-moving.jpg",
-        imageAlt: "Stacked moving boxes and folded moving blankets in bright entry",
-      },
-      {
-        id: "move-out-clean",
-        title: "Move Out Clean",
-        shortDesc:
-          "Complete empty-house cleaning for sellers, buyers, and renters preparing for final walkthroughs.",
-        details:
-          "We clean inside every cabinet, drawer, oven, fridge, and closet, wipe baseboards and window tracks, and finish all floors so the home shows cleanly.",
+          "We clean inside every cabinet, drawer, oven, fridge, and closet, wipe baseboards and window tracks, and finish all floors so the home is ready to live in or show cleanly.",
         highlights: [
           "Full kitchen appliance and cabinet interiors",
           "Bathrooms scrubbed top to bottom",
@@ -762,28 +704,33 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
           "Heavy foot-traffic lanes and dried spills extracted clean to restore soft, even carpet tone.",
         beforeImage: "/images/before-carpet.jpg",
         afterImage: "/images/service-carpet-cleaning.jpg",
-        beforeAlt: "Foot-traffic worn carpet with coffee stain before extraction",
+        beforeAlt:
+          "Foot-traffic worn carpet with coffee stain before extraction",
         afterAlt: "Freshly extracted plush beige carpet",
       },
     ],
     faqs: [
       {
-        question: "Do you serve Lake Tapps, Tehaleh, and Buckley as well as Bonney Lake?",
+        question:
+          "Do you serve Lake Tapps, Tehaleh, and Buckley as well as Bonney Lake?",
         answer:
           "Yes. We drive across Bonney Lake, Lake Tapps, Tehaleh, Prairie Ridge, Sumner, Buckley, and Orting every week.",
       },
       {
-        question: "Are your carpet and floor methods safe for homes with dogs and young kids?",
+        question:
+          "Are your carpet and floor methods safe for homes with dogs and young kids?",
         answer:
           "Yes. We rinse thoroughly so sticky soap residue is not left behind on floors or carpets where kids play and pets nap.",
       },
       {
-        question: "Can you clean a house before we list it for sale or right after moving out?",
+        question:
+          "Can you clean a house before we list it for sale or before we unpack?",
         answer:
-          "Yes. Our move-out clean covers inside cabinets, ovens, refrigerators, closets, baseboards, and windowsills so listings photograph and show cleanly.",
+          "Yes. Our move in & move out clean covers inside cabinets, ovens, refrigerators, closets, baseboards, and windowsills so homes show and feel genuinely fresh.",
       },
       {
-        question: "Do we need to book weekly, or can we just call seasonally?",
+        question:
+          "Do we need to book weekly, or can we just call seasonally?",
         answer:
           "Either works. Some Bonney Lake families have us every two weeks, while others call for spring deep cleans, holiday prep, or carpet extraction once or twice a year.",
       },
