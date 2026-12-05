@@ -55,7 +55,7 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
       },
       {
         id: "move-in-move-out",
-        title: "Move In & Move Out",
+        title: "Move In & Move Out Cleaning",
         shortDesc:
           "Top-to-bottom empty-home cleaning before you unpack boxes or before final key handoff in Puyallup.",
         details:
@@ -198,7 +198,7 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
       },
       {
         id: "move-in-move-out",
-        title: "Move In & Move Out",
+        title: "Move In & Move Out Cleaning",
         shortDesc:
           "Detailed empty-residence cleaning for fresh move-ins, landlord checklists, property turnovers, and home sales.",
         details:
@@ -343,7 +343,7 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
       },
       {
         id: "move-in-move-out",
-        title: "Move In & Move Out",
+        title: "Move In & Move Out Cleaning",
         shortDesc:
           "Empty-unit and empty-house cleaning built to leave Renton rentals and newly purchased homes fresh and inspection ready.",
         details:
@@ -488,7 +488,7 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
       },
       {
         id: "move-in-move-out",
-        title: "Move In & Move Out",
+        title: "Move In & Move Out Cleaning",
         shortDesc:
           "Full empty-unit cleaning tailored to Seattle lease turnovers, fresh condo move-ins, and listing prep.",
         details:
@@ -631,7 +631,7 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
       },
       {
         id: "move-in-move-out",
-        title: "Move In & Move Out",
+        title: "Move In & Move Out Cleaning",
         shortDesc:
           "Complete empty-house cleaning for Bonney Lake buyers, sellers, and renters getting ready for walkthroughs.",
         details:
