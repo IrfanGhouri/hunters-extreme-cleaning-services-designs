@@ -118,7 +118,7 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
         caption:
           "Stovetop splatters, counter crumbs, and sink buildup cleared away for a bright, usable kitchen.",
         beforeImage: "/images/before-kitchen.jpg",
-        afterImage: "/images/service-house-cleaning.jpg",
+        afterImage: "/images/after-kitchen.jpg",
         beforeAlt: "Puyallup kitchen counter and cooktop before deep cleaning",
         afterAlt: "Spotless cleaned residential kitchen countertop and sink",
       },
@@ -128,7 +128,7 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
         caption:
           "Dark hallway traffic lanes and coffee marks lifted with warm-water extraction and fresh grooming.",
         beforeImage: "/images/before-carpet.jpg",
-        afterImage: "/images/service-carpet-cleaning.jpg",
+        afterImage: "/images/after-carpet.jpg",
         beforeAlt:
           "Worn beige hallway carpet with traffic paths before cleaning",
         afterAlt: "Bright freshly extracted beige carpet with clean groom lines",
@@ -261,7 +261,7 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
         caption:
           "Everyday cooking film, coffee rings, and cluttered counter spots cleared back to clean stone and stainless.",
         beforeImage: "/images/before-kitchen.jpg",
-        afterImage: "/images/service-house-cleaning.jpg",
+        afterImage: "/images/after-kitchen.jpg",
         beforeAlt: "Residential kitchen counter and cooktop prior to cleaning",
         afterAlt: "Clean gleaming residential kitchen counter and sink",
       },
@@ -271,7 +271,7 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
         caption:
           "Tracked-in soil and flattened fibers along a busy walkway lifted clean and brushed even.",
         beforeImage: "/images/before-carpet.jpg",
-        afterImage: "/images/service-carpet-cleaning.jpg",
+        afterImage: "/images/after-carpet.jpg",
         beforeAlt:
           "Soiled hallway carpet showing dark traffic paths before extraction",
         afterAlt: "Clean refreshed hallway carpet after hot-water extraction",
@@ -406,7 +406,7 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
         caption:
           "Cooktop residue, counter spots, and dish clutter turned back into a clear, wiped-down workspace.",
         beforeImage: "/images/before-kitchen.jpg",
-        afterImage: "/images/service-house-cleaning.jpg",
+        afterImage: "/images/after-kitchen.jpg",
         beforeAlt: "Lived-in kitchen countertop and stovetop before cleaning",
         afterAlt: "Clean residential kitchen island and sink after cleaning",
       },
@@ -416,7 +416,7 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
         caption:
           "Foot-traffic darkening and an old coffee spot extracted evenly down to bright carpet fibers.",
         beforeImage: "/images/before-carpet.jpg",
-        afterImage: "/images/service-carpet-cleaning.jpg",
+        afterImage: "/images/after-carpet.jpg",
         beforeAlt:
           "Dull traffic-worn hallway carpet with stain before cleaning",
         afterAlt: "Freshly extracted and groomed living room carpet",
@@ -550,7 +550,7 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
         caption:
           "Grease spots on glass stovetops and counter stains cleaned down to a clear, dry finish.",
         beforeImage: "/images/before-kitchen.jpg",
-        afterImage: "/images/service-house-cleaning.jpg",
+        afterImage: "/images/after-kitchen.jpg",
         beforeAlt:
           "Residential kitchen countertop and glass cooktop before cleaning",
         afterAlt: "Spotless cleaned residential kitchen counter and sink",
@@ -561,7 +561,7 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
         caption:
           "Rain-tracked grime and coffee marks extracted evenly from high-use residential carpeting.",
         beforeImage: "/images/before-carpet.jpg",
-        afterImage: "/images/service-carpet-cleaning.jpg",
+        afterImage: "/images/after-carpet.jpg",
         beforeAlt: "Soiled hallway beige carpet prior to hot-water extraction",
         afterAlt: "Clean freshly extracted residential carpet",
       },
@@ -693,7 +693,7 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
         caption:
           "Cooktop splatters, counter marks, and sink clutter wiped clean and ready for dinner prep.",
         beforeImage: "/images/before-kitchen.jpg",
-        afterImage: "/images/service-house-cleaning.jpg",
+        afterImage: "/images/after-kitchen.jpg",
         beforeAlt: "Busy family kitchen counter and stovetop before cleaning",
         afterAlt: "Clean sunlit family kitchen island and stainless sink",
       },
@@ -703,7 +703,7 @@ export const CITY_CONTENT: Record<CityKey, CityContentBundle> = {
         caption:
           "Heavy foot-traffic lanes and dried spills extracted clean to restore soft, even carpet tone.",
         beforeImage: "/images/before-carpet.jpg",
-        afterImage: "/images/service-carpet-cleaning.jpg",
+        afterImage: "/images/after-carpet.jpg",
         beforeAlt:
           "Foot-traffic worn carpet with coffee stain before extraction",
         afterAlt: "Freshly extracted plush beige carpet",

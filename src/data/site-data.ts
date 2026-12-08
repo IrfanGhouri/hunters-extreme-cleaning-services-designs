@@ -131,7 +131,7 @@ export const BEFORE_AFTER_PAIRS: BeforeAfterPair[] = [
     caption:
       "Cooktop grease, counter rings, and daily buildup cleared down to clean stone and stainless steel.",
     beforeImage: "/images/before-kitchen.jpg",
-    afterImage: "/images/service-house-cleaning.jpg",
+    afterImage: "/images/after-kitchen.jpg",
     beforeAlt:
       "Kitchen countertop and cooktop with everyday spills and clutter before cleaning",
     afterAlt: "Spotless cleaned residential kitchen countertop and sink",
@@ -142,7 +142,7 @@ export const BEFORE_AFTER_PAIRS: BeforeAfterPair[] = [
     caption:
       "High-traffic hallway soil and coffee spots lifted with hot-water extraction and thorough grooming.",
     beforeImage: "/images/before-carpet.jpg",
-    afterImage: "/images/service-carpet-cleaning.jpg",
+    afterImage: "/images/after-carpet.jpg",
     beforeAlt:
       "Worn beige hallway carpet with traffic paths and stain before cleaning",
     afterAlt: "Bright freshly extracted beige carpet with clean groom lines",
